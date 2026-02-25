@@ -15,7 +15,6 @@ export interface Activity {
   providedIn: 'root',
 })
 export class ActivityService {
-
   private readonly activitiesSubject: BehaviorSubject<Activity[]>;
   public readonly activities$: Observable<Activity[]>;
   private readonly STORAGE_KEY = 'system_activities';
@@ -25,12 +24,13 @@ export class ActivityService {
     const saved = this.dataSync.getItem<Activity[]>(this.STORAGE_KEY, []);
 
     // Convert date strings back to Date objects
-    const initial = saved.length > 0
-      ? saved.map((a: Activity) => ({
-        ...a,
-        time: new Date(a.time),
-      }))
-      : this.getInitialActivities();
+    const initial =
+      saved.length > 0
+        ? saved.map((a: Activity) => ({
+            ...a,
+            time: new Date(a.time),
+          }))
+        : this.getInitialActivities();
 
     this.activitiesSubject = new BehaviorSubject<Activity[]>(initial);
     this.activities$ = this.activitiesSubject.asObservable();

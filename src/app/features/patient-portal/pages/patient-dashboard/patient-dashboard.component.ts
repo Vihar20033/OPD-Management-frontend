@@ -53,7 +53,6 @@ export class PatientDashboardComponent implements OnInit {
         return upcoming.length > 0 ? upcoming[0] : null;
       }),
     );
-
   }
 
   bookAppointment(): void {

@@ -29,7 +29,7 @@ h1 {
 ::ng-deep .p-datatable {
   background-color: #ffffff;
 
-  .p-datatable-thead>tr>th {
+  .p-datatable-thead > tr > th {
     background-color: #f8f9fa;
     color: #667eea;
     font-weight: 600;
@@ -37,7 +37,7 @@ h1 {
     padding: 1rem;
   }
 
-  .p-datatable-tbody>tr>td {
+  .p-datatable-tbody > tr > td {
     padding: 1rem;
     border-color: #efefef;
 
@@ -46,7 +46,7 @@ h1 {
     }
   }
 
-  .p-datatable-tbody>tr:hover {
+  .p-datatable-tbody > tr:hover {
     background-color: #f8f9fa;
   }
 }
@@ -146,7 +146,7 @@ h1 {
 }
 
 // Form controls
-::ng-deep .p-input-icon-left>input {
+::ng-deep .p-input-icon-left > input {
   width: 100%;
   border: 1px solid #ddd;
   border-radius: 4px;
@@ -158,19 +158,19 @@ h1 {
   }
 }
 
-::ng-deep .p-input-icon-left>.pi {
+::ng-deep .p-input-icon-left > .pi {
   left: 0.75rem;
   color: #999;
 }
 
 .user-management-page {
   .p-datatable-professional {
-    .p-datatable-thead>tr>th {
+    .p-datatable-thead > tr > th {
       padding: 1.5rem 1rem;
       border-top: none !important;
     }
 
-    .p-datatable-tbody>tr>td {
+    .p-datatable-tbody > tr > td {
       padding: 1.25rem 1rem;
       border-bottom: 1px solid #f1f5f9 !important;
     }
@@ -201,8 +201,6 @@ h1 {
     padding-bottom: 5rem;
   }
 }
-
-
 
 // Utility classes
 .flex {

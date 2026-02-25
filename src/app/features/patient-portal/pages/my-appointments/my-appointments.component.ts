@@ -42,7 +42,7 @@ export class MyAppointmentsComponent implements OnInit {
     private readonly authService: AuthService,
     private readonly router: Router,
     private readonly cdr: ChangeDetectorRef,
-  ) { }
+  ) {}
 
   public ngOnInit(): void {
     this.myAppointments$ = this.authService.currentUser$.pipe(

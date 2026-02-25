@@ -3,8 +3,12 @@
 
   <div class="flex justify-content-between align-items-center mb-4">
     <h1 class="text-3xl font-bold text-900 m-0">Book Appointment</h1>
-    <p-button label="Back to Dashboard" icon="pi pi-arrow-left" styleClass="p-button-text"
-      (onClick)="cancel()"></p-button>
+    <p-button
+      label="Back to Dashboard"
+      icon="pi pi-arrow-left"
+      styleClass="p-button-text"
+      (onClick)="cancel()"
+    ></p-button>
   </div>
 
   <div class="grid">
@@ -14,11 +18,19 @@
           <!-- Department Selection -->
           <div class="field mb-4">
             <label for="department" class="block font-semibold mb-2">Department *</label>
-            <p-dropdown id="department" formControlName="department" [options]="departments"
-              placeholder="Select Department" styleClass="w-full" [showClear]="true">
+            <p-dropdown
+              id="department"
+              formControlName="department"
+              [options]="departments"
+              placeholder="Select Department"
+              styleClass="w-full"
+              [showClear]="true"
+            >
             </p-dropdown>
-            <small class="text-red-500"
-              *ngIf="bookingForm.get('department')?.invalid && bookingForm.get('department')?.touched">
+            <small
+              class="text-red-500"
+              *ngIf="bookingForm.get('department')?.invalid && bookingForm.get('department')?.touched"
+            >
               Department is required
             </small>
           </div>
@@ -26,15 +38,25 @@
           <!-- Doctor Selection -->
           <div class="field mb-4">
             <label for="doctor" class="block font-semibold mb-2">Consultant *</label>
-            <p-dropdown id="doctor" formControlName="doctorId" [options]="filteredDoctors" optionLabel="fullName"
-              optionValue="id" placeholder="Select Consultant" styleClass="w-full"
-              [disabled]="!bookingForm.get('department')?.value" [showClear]="true">
+            <p-dropdown
+              id="doctor"
+              formControlName="doctorId"
+              [options]="filteredDoctors"
+              optionLabel="fullName"
+              optionValue="id"
+              placeholder="Select Consultant"
+              styleClass="w-full"
+              [disabled]="!bookingForm.get('department')?.value"
+              [showClear]="true"
+            >
             </p-dropdown>
             <small class="text-600" *ngIf="bookingForm.get('department')?.value && filteredDoctors.length === 0">
               No consultants available in this department
             </small>
-            <small class="text-red-500"
-              *ngIf="bookingForm.get('doctorId')?.invalid && bookingForm.get('doctorId')?.touched">
+            <small
+              class="text-red-500"
+              *ngIf="bookingForm.get('doctorId')?.invalid && bookingForm.get('doctorId')?.touched"
+            >
               Doctor is required
             </small>
           </div>
@@ -42,12 +64,22 @@
           <!-- Date Selection -->
           <div class="field mb-4">
             <label for="date" class="block font-semibold mb-2">Appointment Date *</label>
-            <p-calendar id="date" formControlName="appointmentDate" [minDate]="minDate" [maxDate]="maxDate"
-              [showIcon]="true" dateFormat="dd/mm/yy" placeholder="Select Date" styleClass="w-full"
-              [disabled]="!bookingForm.get('doctorId')?.value">
+            <p-calendar
+              id="date"
+              formControlName="appointmentDate"
+              [minDate]="minDate"
+              [maxDate]="maxDate"
+              [showIcon]="true"
+              dateFormat="dd/mm/yy"
+              placeholder="Select Date"
+              styleClass="w-full"
+              [disabled]="!bookingForm.get('doctorId')?.value"
+            >
             </p-calendar>
-            <small class="text-red-500"
-              *ngIf="bookingForm.get('appointmentDate')?.invalid && bookingForm.get('appointmentDate')?.touched">
+            <small
+              class="text-red-500"
+              *ngIf="bookingForm.get('appointmentDate')?.invalid && bookingForm.get('appointmentDate')?.touched"
+            >
               Date is required
             </small>
           </div>
@@ -55,15 +87,23 @@
           <!-- Time Slot Selection -->
           <div class="field mb-4">
             <label for="timeSlot" class="block font-semibold mb-2">Time Slot *</label>
-            <p-dropdown id="timeSlot" formControlName="timeSlot" [options]="availableSlots"
-              placeholder="Select Time Slot" styleClass="w-full"
-              [disabled]="!bookingForm.get('appointmentDate')?.value || availableSlots.length === 0" [showClear]="true">
+            <p-dropdown
+              id="timeSlot"
+              formControlName="timeSlot"
+              [options]="availableSlots"
+              placeholder="Select Time Slot"
+              styleClass="w-full"
+              [disabled]="!bookingForm.get('appointmentDate')?.value || availableSlots.length === 0"
+              [showClear]="true"
+            >
             </p-dropdown>
             <small class="text-600" *ngIf="bookingForm.get('appointmentDate')?.value && availableSlots.length === 0">
               No available slots for this date
             </small>
-            <small class="text-red-500"
-              *ngIf="bookingForm.get('timeSlot')?.invalid && bookingForm.get('timeSlot')?.touched">
+            <small
+              class="text-red-500"
+              *ngIf="bookingForm.get('timeSlot')?.invalid && bookingForm.get('timeSlot')?.touched"
+            >
               Time slot is required
             </small>
           </div>
@@ -71,21 +111,39 @@
           <!-- Reason for Visit -->
           <div class="field mb-4">
             <label for="reason" class="block font-semibold mb-2">Reason for Visit *</label>
-            <textarea id="reason" pInputTextarea formControlName="reason" rows="4"
-              placeholder="Describe your symptoms or reason for visit (minimum 10 characters)" class="w-full">
+            <textarea
+              id="reason"
+              pInputTextarea
+              formControlName="reason"
+              rows="4"
+              placeholder="Describe your symptoms or reason for visit (minimum 10 characters)"
+              class="w-full"
+            >
             </textarea>
-            <small class="text-red-500"
-              *ngIf="bookingForm.get('reason')?.invalid && bookingForm.get('reason')?.touched">
+            <small
+              class="text-red-500"
+              *ngIf="bookingForm.get('reason')?.invalid && bookingForm.get('reason')?.touched"
+            >
               Please provide a reason (minimum 10 characters)
             </small>
           </div>
 
           <!-- Action Buttons -->
           <div class="flex gap-2 justify-content-end">
-            <p-button label="Cancel" icon="pi pi-times" styleClass="p-button-outlined" (onClick)="cancel()"
-              type="button"></p-button>
-            <p-button label="Book Appointment" icon="pi pi-check" type="submit" [loading]="isLoading"
-              [disabled]="bookingForm.invalid"></p-button>
+            <p-button
+              label="Cancel"
+              icon="pi pi-times"
+              styleClass="p-button-outlined"
+              (onClick)="cancel()"
+              type="button"
+            ></p-button>
+            <p-button
+              label="Book Appointment"
+              icon="pi pi-check"
+              type="submit"
+              [loading]="isLoading"
+              [disabled]="bookingForm.invalid"
+            ></p-button>
           </div>
         </form>
       </p-card>

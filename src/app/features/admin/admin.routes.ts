@@ -17,15 +17,14 @@ export const adminRoutes: Routes = [
   },
   {
     path: 'patients',
-    loadComponent: () => import('./pages/patients/patients.component').then( m => m.PatientsComponent),
+    loadComponent: () => import('./pages/patients/patients.component').then(m => m.PatientsComponent),
     canActivate: [authGuard, roleGuard],
     data: { roles: [UserRole.ADMIN] },
   },
   {
     path: 'users',
-    loadComponent: () => import('./pages/users/users.component').then( m => m.UsersComponent),
+    loadComponent: () => import('./pages/users/users.component').then(m => m.UsersComponent),
     canActivate: [authGuard, roleGuard],
     data: { roles: [UserRole.ADMIN] },
   },
 ];
-

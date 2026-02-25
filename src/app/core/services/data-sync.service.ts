@@ -7,24 +7,20 @@ import { LoggerService } from './logger.service';
   providedIn: 'root',
 })
 export class DataSyncService implements OnDestroy {
-
   // Use to clear the memory leaks
   private readonly destroy$ = new Subject<void>();
 
   // Use to listen the storage update and merge the events which are dispatched by the notifyUpdate method
   private readonly storageUpdateSource$ = merge(
-    fromEvent<StorageEvent>(window, 'storage')
-      .pipe(map(event => event.key)),
-    fromEvent<CustomEvent<string>>(window, 'app:storage_update')
-      .pipe(map(event => event.detail)),
-  )
-    .pipe(
-      filter((key): key is string => !!key),
-      share(),
-      takeUntil(this.destroy$),
-    );
+    fromEvent<StorageEvent>(window, 'storage').pipe(map(event => event.key)),
+    fromEvent<CustomEvent<string>>(window, 'app:storage_update').pipe(map(event => event.detail)),
+  ).pipe(
+    filter((key): key is string => !!key),
+    share(),
+    takeUntil(this.destroy$),
+  );
 
-  constructor(private readonly logger: LoggerService) { }
+  constructor(private readonly logger: LoggerService) {}
 
   public notifyUpdate(key: string): void {
     window.dispatchEvent(new CustomEvent('app:storage_update', { detail: key }));

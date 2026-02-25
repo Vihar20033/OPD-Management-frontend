@@ -26,7 +26,7 @@ export class DashboardComponent implements OnInit {
     private appointmentService: AppointmentService,
     private opdService: OpdService,
     private authService: AuthService,
-  ) { }
+  ) {}
 
   ngOnInit(): void {
     this.authService.currentUser$.subscribe((user: any) => {

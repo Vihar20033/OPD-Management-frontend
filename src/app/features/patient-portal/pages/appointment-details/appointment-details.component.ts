@@ -26,7 +26,7 @@ export class AppointmentDetailsComponent implements OnInit {
     private readonly router: Router,
     private readonly appointmentService: AppointmentService,
     private readonly cdr: ChangeDetectorRef,
-  ) { }
+  ) {}
 
   public ngOnInit(): void {
     this.appointment$ = this.route.params.pipe(

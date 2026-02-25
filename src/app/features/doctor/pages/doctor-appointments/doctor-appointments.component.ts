@@ -68,7 +68,7 @@ export class DoctorAppointmentsComponent implements OnInit {
 
     const department = this.getDepartmentFromDoctor(this.currentDoctor);
 
-    this.opdService.checkInAppointment(appointment, department).subscribe({
+    this.opdService.checkInAppointment(appointment, department).pipe(take(1)).subscribe({
       next: (token: OpdToken) => {
         this.messageService.add({
           severity: 'success',
@@ -77,7 +77,7 @@ export class DoctorAppointmentsComponent implements OnInit {
           life: 5000,
         });
 
-        this.appointmentService.updateAppointmentStatus(appointment.id, AppointmentStatus.CHECKED_IN).subscribe();
+        this.appointmentService.updateAppointmentStatus(appointment.id, AppointmentStatus.CHECKED_IN).pipe(take(1)).subscribe();
 
         this.isCheckingIn[appointment.id] = false;
         this.cdr.markForCheck();

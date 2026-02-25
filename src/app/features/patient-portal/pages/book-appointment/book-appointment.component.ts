@@ -13,8 +13,9 @@ import { AppointmentService } from '../../../receptionist/services/appointment.s
 import { AuthService } from '../../../auth/services/auth.service';
 import { UserService } from '../../../admin/services/user.service';
 import { PatientService } from '../../../patient/services/patient.service';
-import { Observable, of } from 'rxjs';
 import { map, take, switchMap } from 'rxjs/operators';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { DestroyRef } from '@angular/core';
 import { Department } from '../../../../core/models/enums/department.enum';
 import { User } from '../../../../core/models/user.model';
 import { Patient } from '../../../../core/models/patient.model';
@@ -40,7 +41,7 @@ interface Doctor {
     CalendarModule,
     InputTextareaModule,
     ToastModule,
-    AutoNextDirective
+    AutoNextDirective,
   ],
   providers: [MessageService],
   templateUrl: './book-appointment.component.html',
@@ -56,6 +57,7 @@ export class BookAppointmentComponent implements OnInit {
   public readonly maxDate: Date;
   public currentUser: User | null = null;
   public isLoading: boolean = false;
+  private destroyRef = inject(DestroyRef);
 
   departments = [
     { label: 'Cardiology', value: Department.CARDIOLOGY },
@@ -99,12 +101,16 @@ export class BookAppointmentComponent implements OnInit {
     this.loadDoctors();
 
     // Watch for date changes to load available slots
-    this.bookingForm.get('appointmentDate')?.valueChanges.subscribe(() => {
+    this.bookingForm.get('appointmentDate')?.valueChanges.pipe(
+      takeUntilDestroyed(this.destroyRef)
+    ).subscribe(() => {
       this.loadAvailableSlots();
     });
 
     // Auto-select doctor when department changes
-    this.bookingForm.get('department')?.valueChanges.subscribe(() => {
+    this.bookingForm.get('department')?.valueChanges.pipe(
+      takeUntilDestroyed(this.destroyRef)
+    ).subscribe(() => {
       const doctors = this.filteredDoctors;
       if (doctors.length > 0) {
         this.bookingForm.patchValue({ doctorId: doctors[0].id });
@@ -114,13 +120,15 @@ export class BookAppointmentComponent implements OnInit {
       this.loadAvailableSlots();
     });
 
-    this.bookingForm.get('doctorId')?.valueChanges.subscribe(() => {
+    this.bookingForm.get('doctorId')?.valueChanges.pipe(
+      takeUntilDestroyed(this.destroyRef)
+    ).subscribe(() => {
       this.loadAvailableSlots();
     });
   }
 
   private loadDoctors(): void {
-    this.userService.getDoctors().subscribe((doctors: User[]) => {
+    this.userService.getDoctors().pipe(take(1)).subscribe((doctors: User[]) => {
       this.doctors = doctors.map((d: User) => ({
         id: d.id,
         fullName: d.fullName,

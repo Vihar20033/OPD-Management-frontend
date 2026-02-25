@@ -16,16 +16,7 @@ import { GenderIconPipe } from '../../../../shared/pipes/gender-icon.pipe';
 @Component({
   selector: 'app-patient-list',
   standalone: true,
-  imports: [
-    CommonModule,
-    CardModule,
-    TableModule,
-    ButtonModule,
-    TagModule,
-    AgePipe,
-    PhonePipe,
-    GenderIconPipe
-  ],
+  imports: [CommonModule, CardModule, TableModule, ButtonModule, TagModule, AgePipe, PhonePipe, GenderIconPipe],
   templateUrl: './patient-list.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -42,5 +33,4 @@ export class PatientListComponent {
   public navigateToRegister(): void {
     this.router.navigate(['/patient/register']);
   }
-
 }

@@ -20,7 +20,6 @@ import { UserRepository } from '../repositories/user.repository';
   providedIn: 'root',
 })
 export class UserService implements OnDestroy {
-
   private readonly STORAGE_KEY = 'opd_users';
   private readonly destroy$ = new Subject<void>();
   private readonly usersSubject = new BehaviorSubject<AppUser[]>([]);
@@ -32,7 +31,6 @@ export class UserService implements OnDestroy {
     private readonly dataSync: DataSyncService,
     private readonly userRepository: UserRepository,
   ) {
-
     this.refreshState();
 
     this.dataSync
@@ -83,7 +81,6 @@ export class UserService implements OnDestroy {
   }
 
   public updateUser(id: string, userData: Partial<AppUser>): Observable<AppUser> {
-
     const users = this.usersSubject.value;
     const index = users.findIndex(u => u.id === id);
 

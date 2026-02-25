@@ -39,6 +39,7 @@ import { Appointment } from '../../../../core/models/appointment.model';
 import { AgePipe } from '../../../../shared/pipes/age.pipe';
 import { PhonePipe } from '../../../../shared/pipes/phone.pipe';
 import { GenderIconPipe } from '../../../../shared/pipes/gender-icon.pipe';
+import { VISIT_TYPE_OPTIONS, PRIORITY_OPTIONS } from '../../../../core/constants/opd.constants';
 
 interface DropdownOption {
   label: string;
@@ -64,11 +65,11 @@ interface DropdownOption {
     InputSwitchModule,
     AgePipe,
     PhonePipe,
-    GenderIconPipe
+    GenderIconPipe,
   ],
   templateUrl: './opd-checkin.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  styleUrls: ["./opd-checkin.component.scss"],
+  styleUrls: ['./opd-checkin.component.scss'],
 })
 export class OpdCheckinComponent implements OnInit {
   private readonly errorHandler = inject(ErrorHandlerService);
@@ -78,7 +79,9 @@ export class OpdCheckinComponent implements OnInit {
 
   public selectedPatient: Patient | null = null;
   public readonly checkinForm: FormGroup;
-  public departments: DropdownOption[] = [];
+  public readonly departments = Object.values(Department).map(d => ({ label: d, value: d }));
+  public readonly visitTypeOptions = VISIT_TYPE_OPTIONS;
+  public readonly priorityOptions = PRIORITY_OPTIONS;
 
   public generatedToken: OpdToken | null = null;
   public displayTokenDialog: boolean = false;
@@ -109,8 +112,6 @@ export class OpdCheckinComponent implements OnInit {
       visitType: [VisitType.WALK_IN, Validators.required],
       doctorId: [null],
     });
-
-    this.departments = Object.values(Department).map(d => ({ label: d, value: d }));
 
     this.searchResults$ = combineLatest([this.patientService.patients$, this.searchSubject]).pipe(
       map(([patients, query]) => {
@@ -169,10 +170,13 @@ export class OpdCheckinComponent implements OnInit {
     // Check for today's appointment
     const today = new Date();
     this.appointmentService.appointments$.pipe(take(1)).subscribe(appointments => {
-      this.hasPendingAppointment = appointments.some(apt =>
-        apt.patientId === patient.id &&
-        (apt.status === AppointmentStatus.BOOKED || (apt.status as any) === 'SCHEDULED' || (apt.status as any) === 'booked') &&
-        new Date(apt.appointmentDate).toDateString() === today.toDateString()
+      this.hasPendingAppointment = appointments.some(
+        apt =>
+          apt.patientId === patient.id &&
+          (apt.status === AppointmentStatus.BOOKED ||
+            (apt.status as any) === 'SCHEDULED' ||
+            (apt.status as any) === 'booked') &&
+          new Date(apt.appointmentDate).toDateString() === today.toDateString(),
       );
       this.cdr.markForCheck();
     });
@@ -203,6 +207,7 @@ export class OpdCheckinComponent implements OnInit {
 
     this.opdService
       .generateToken(this.selectedPatient.id, this.selectedPatient.fullName, department, visitType, doctorId, priority)
+      .pipe(take(1))
       .subscribe({
         next: (token: OpdToken) => {
           this.generatedToken = token;
@@ -251,28 +256,34 @@ export class OpdCheckinComponent implements OnInit {
 
     const department = this.foundAppointment.department;
 
-    this.opdService.checkInAppointment(this.foundAppointment, department).subscribe({
-      next: (token: OpdToken) => {
-        this.generatedToken = token;
-        this.displayTokenDialog = true;
-        this.messageService.add({
-          severity: 'success',
-          summary: 'Checked In',
-          detail: 'Appointment processed successfully',
-        });
+    this.opdService
+      .checkInAppointment(this.foundAppointment, department)
+      .pipe(take(1))
+      .subscribe({
+        next: (token: OpdToken) => {
+          this.generatedToken = token;
+          this.displayTokenDialog = true;
+          this.messageService.add({
+            severity: 'success',
+            summary: 'Checked In',
+            detail: 'Appointment processed successfully',
+          });
 
-        // Update appointment status
-        this.appointmentService.updateAppointmentStatus(this.foundAppointment!.id, AppointmentStatus.CHECKED_IN).subscribe();
+          // Update appointment status
+          this.appointmentService
+            .updateAppointmentStatus(this.foundAppointment!.id, AppointmentStatus.CHECKED_IN)
+            .pipe(take(1))
+            .subscribe();
 
-        this.foundAppointment = null;
-        this.appointmentSearchQuery = '';
-        this.appointmentSearchSubject.next('');
-        this.cdr.markForCheck();
-      },
-      error: () => {
-        this.cdr.markForCheck();
-      },
-    });
+          this.foundAppointment = null;
+          this.appointmentSearchQuery = '';
+          this.appointmentSearchSubject.next('');
+          this.cdr.markForCheck();
+        },
+        error: () => {
+          this.cdr.markForCheck();
+        },
+      });
   }
 
   public recordVitals(patientId: string): void {

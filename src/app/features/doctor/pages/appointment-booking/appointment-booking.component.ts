@@ -69,7 +69,7 @@ export class AppointmentBookingComponent implements OnInit {
     private readonly authService: AuthService,
     private readonly patientService: PatientService,
     private readonly cdr: ChangeDetectorRef,
-  ) { }
+  ) {}
 
   public ngOnInit(): void {
     this.patients$ = this.patientService.patients$;

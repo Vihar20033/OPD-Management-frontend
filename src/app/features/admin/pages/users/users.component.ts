@@ -12,11 +12,12 @@ import { ToastModule } from 'primeng/toast';
 import { AvatarModule } from 'primeng/avatar';
 import { ConfirmDialogModule } from 'primeng/confirmdialog';
 import { MessageService, ConfirmationService } from 'primeng/api';
-import { AppUser } from '../../../../core/models/user.model';
+import { AppUser, Department } from '../../../../core/models/user.model';
 import { UserRole } from '../../../../core/models/enums/user-role.enum';
 import { UserStatus } from '../../../../core/models/enums/user-status.enum';
 import { UserService } from '../../services/user.service';
 import { Observable } from 'rxjs';
+import { USER_ROLE_OPTIONS, USER_STATUS_OPTIONS } from '../../../../core/constants/user.constants';
 
 @Component({
   selector: 'app-super-admin-users',
@@ -51,17 +52,10 @@ export class UsersComponent {
   public selectedRole: string | null = null;
   public readonly users$: Observable<AppUser[]>;
 
-  public readonly statusOptions = [
-    { label: 'Active', value: UserStatus.ACTIVE },
-    { label: 'Inactive', value: UserStatus.INACTIVE },
-  ];
+  public readonly statusOptions = USER_STATUS_OPTIONS;
+  public readonly roles = USER_ROLE_OPTIONS;
 
-  public readonly roles = [
-    { label: 'Admin', value: UserRole.ADMIN },
-    { label: 'Doctor', value: UserRole.DOCTOR },
-    { label: 'Receptionist', value: UserRole.RECEPTIONIST },
-    { label: 'Patient', value: UserRole.PATIENT },
-  ];
+  public readonly departmentOptions = Object.values(Department).map(d => ({ label: d, value: d }));
 
   constructor(
     private readonly fb: FormBuilder,
@@ -76,6 +70,7 @@ export class UsersComponent {
       fullName: ['', [Validators.required, Validators.minLength(2)]],
       email: ['', [Validators.required, Validators.email]],
       role: ['', Validators.required],
+      department: [''],
       status: [UserStatus.ACTIVE, Validators.required],
       password: ['password123', Validators.required],
     });
@@ -152,7 +147,14 @@ export class UsersComponent {
   }
 
   public getInitials(name: string): string {
-    return name ? name.split(' ').map(n => n[0]).join('').toUpperCase().substring(0, 2) : '??';
+    return name
+      ? name
+        .split(' ')
+        .map(n => n[0])
+        .join('')
+        .toUpperCase()
+        .substring(0, 2)
+      : '??';
   }
 
   public filterByRole(value: string | null): void {

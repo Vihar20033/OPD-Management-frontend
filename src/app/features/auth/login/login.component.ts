@@ -1,14 +1,9 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import {
-  ReactiveFormsModule,
-  FormBuilder,
-  Validators,
-} from '@angular/forms';
+import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
 import { Router, ActivatedRoute } from '@angular/router';
 import { DestroyRef } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-
 
 import { CardModule } from 'primeng/card';
 import { InputTextModule } from 'primeng/inputtext';
@@ -41,7 +36,6 @@ import { AutoNextDirective } from '../../../shared/directives/auto-next.directiv
   styleUrls: ['./login.component.scss'],
 })
 export class LoginComponent implements OnInit {
-
   private readonly fb = inject(FormBuilder);
   private readonly authService = inject(AuthService);
   private readonly router = inject(Router);
@@ -59,18 +53,14 @@ export class LoginComponent implements OnInit {
   returnUrl = '/dashboard';
 
   ngOnInit(): void {
-
-    this.returnUrl =
-      this.route.snapshot.queryParams['returnUrl'] ?? '/dashboard';
+    this.returnUrl = this.route.snapshot.queryParams['returnUrl'] ?? '/dashboard';
 
     if (this.authService.isAuthenticated) {
       this.router.navigate(['/dashboard']);
     }
-
   }
 
   onSubmit(): void {
-
     if (this.loginForm.invalid || this.loading) return;
 
     this.loading = true;
@@ -81,13 +71,12 @@ export class LoginComponent implements OnInit {
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: () => this.router.navigateByUrl(this.returnUrl),
-        error: (error) => {
+        error: error => {
           const appError = this.errorHandler.normalizeError(error);
           this.errorHandler.handleError(appError);
           this.loading = false;
         },
       });
-
   }
 
   gotoDashboard(): void {

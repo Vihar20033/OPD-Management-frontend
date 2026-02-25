@@ -62,8 +62,13 @@
           </div>
 
           <div class="flex gap-2 mt-4" *ngIf="appointment.status === 'BOOKED'">
-            <p-button label="Cancel Appointment" icon="pi pi-times" severity="danger" styleClass="p-button-outlined"
-              (onClick)="cancelAppointment(appointment.id)"></p-button>
+            <p-button
+              label="Cancel Appointment"
+              icon="pi pi-times"
+              severity="danger"
+              styleClass="p-button-outlined"
+              (onClick)="cancelAppointment(appointment.id)"
+            ></p-button>
           </div>
         </p-card>
       </div>

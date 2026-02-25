@@ -52,7 +52,7 @@ export class AnalyticsService {
     private readonly patientService: PatientService,
     private readonly appointmentService: AppointmentService,
     private readonly opdService: OpdService,
-  ) { }
+  ) {}
 
   public getDailyVisits(): Observable<ChartData> {
     return combineLatest([
@@ -67,9 +67,15 @@ export class AnalyticsService {
         // Unique patients by creation date
         const patientTimestamps: Date[] = [];
 
-        patients.forEach(p => { if (p.createdAt) patientTimestamps.push(new Date(p.createdAt)); });
-        tokens.forEach(t => { if (t.createdAt) patientTimestamps.push(new Date(t.createdAt)); });
-        appointments.forEach(a => { if (a.createdAt) patientTimestamps.push(new Date(a.createdAt)); });
+        patients.forEach(p => {
+          if (p.createdAt) patientTimestamps.push(new Date(p.createdAt));
+        });
+        tokens.forEach(t => {
+          if (t.createdAt) patientTimestamps.push(new Date(t.createdAt));
+        });
+        appointments.forEach(a => {
+          if (a.createdAt) patientTimestamps.push(new Date(a.createdAt));
+        });
 
         patientTimestamps.forEach(regDate => {
           if (regDate.getDate() === now.getDate() && regDate.getMonth() === now.getMonth()) {
@@ -162,7 +168,8 @@ export class AnalyticsService {
           if (!counts[key]) counts[key] = { pending: 0, completed: 0 };
 
           if (t.status === TokenStatus.COMPLETED) counts[key].completed++;
-          else if (t.status === TokenStatus.CHECKED_IN || t.status === TokenStatus.IN_CONSULTATION) counts[key].pending++;
+          else if (t.status === TokenStatus.CHECKED_IN || t.status === TokenStatus.IN_CONSULTATION)
+            counts[key].pending++;
         });
 
         const labels = Object.keys(counts);
@@ -197,7 +204,8 @@ export class AnalyticsService {
       map(([patients, tokens, appointments]: [Patient[], OpdToken[], Appointment[]]) => {
         // More robust consultation count: Completed or In Consultation with a start time
         const completedConsultations = tokens.filter(
-          t => t.status === TokenStatus.COMPLETED || (t.status === TokenStatus.IN_CONSULTATION && t.consultationStartedAt),
+          t =>
+            t.status === TokenStatus.COMPLETED || (t.status === TokenStatus.IN_CONSULTATION && t.consultationStartedAt),
         ).length;
 
         // Active Queue

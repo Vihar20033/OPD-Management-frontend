@@ -41,7 +41,7 @@ export interface Doctor {
     InputTextareaModule,
     MessageModule,
     ToastModule,
-    AutoNextDirective
+    AutoNextDirective,
   ],
   providers: [MessageService],
   templateUrl: './appointment-scheduling.component.html',

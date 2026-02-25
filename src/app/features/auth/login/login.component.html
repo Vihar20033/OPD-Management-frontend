@@ -1,13 +1,15 @@
 <div class="login-container flex min-h-screen bg-gray-50">
   <div
-    class="branding-section hidden md:flex flex-column justify-content-between p-8 w-6 lg:w-5 relative overflow-hidden bg-gradient-to-br from-primary-700 to-primary-900">
+    class="branding-section hidden md:flex flex-column justify-content-between p-8 w-6 lg:w-5 relative overflow-hidden bg-gradient-to-br from-primary-700 to-primary-900"
+  >
     <div class="medical-pattern absolute top-0 left-0 w-full h-full opacity-10"></div>
 
     <div class="content relative z-1 text-white">
       <div class="flex align-items-center gap-3 mb-6">
         <div
           class="logo-circle bg-white-alpha-20 backdrop-blur border-circle flex align-items-center justify-content-center"
-          style="width: 4rem; height: 4rem">
+          style="width: 4rem; height: 4rem"
+        >
           <i class="pi pi-plus-circle text-3xl text-white"></i>
         </div>
         <div>
@@ -57,21 +59,24 @@
 
   <div class="form-section w-full md:w-6 lg:w-7 flex align-items-center justify-content-center p-4 bg-white">
     <div class="w-full max-w-30rem">
-
       <div class="text-center mb-6 md:hidden">
-        <div class="logo-circle bg-blue-600 border-circle flex align-items-center justify-content-center mx-auto mb-3"
-          style="width: 3.5rem; height: 3.5rem">
+        <div
+          class="logo-circle bg-blue-600 border-circle flex align-items-center justify-content-center mx-auto mb-3"
+          style="width: 3.5rem; height: 3.5rem"
+        >
           <i class="pi pi-building text-white text-2xl"></i>
         </div>
         <h1 class="text-2xl font-bold text-900">BMC Hospital OPD</h1>
       </div>
 
-      <div class="surface-card p-4 md:p-6 lg:p-7 shadow-8 border-round-2xl" style="
+      <div
+        class="surface-card p-4 md:p-6 lg:p-7 shadow-8 border-round-2xl"
+        style="
           background: rgba(30, 41, 59, 0.8);
           backdrop-filter: blur(10px);
           border: 1px solid rgba(255, 255, 255, 0.1);
-        ">
-
+        "
+      >
         <div class="mb-5">
           <h2 class="text-3xl font-bold text-900 mb-2 font-display">Welcome Back</h2>
           <p class="text-600 font-medium">Sign in to access your dashboard</p>
@@ -79,34 +84,54 @@
 
         <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="flex flex-column gap-4" appAutoNext>
           <div class="field">
-            <label for="username"
-              class="font-bold text-900 mb-2 block text-sm uppercase tracking-wider">Username</label>
+            <label for="username" class="font-bold text-900 mb-2 block text-sm uppercase tracking-wider"
+              >Username</label
+            >
             <span class="p-input-icon-left w-full">
               <i class="pi pi-user text-gray-400"></i>
-              <input pInputText id="username" formControlName="username" type="text" placeholder="Enter your username"
-                autocomplete="username" class="w-full p-3 surface-border text-900"
-                [class.p-invalid]="loginForm.get('username')?.invalid && loginForm.get('username')?.touched" />
+              <input
+                pInputText
+                id="username"
+                formControlName="username"
+                type="text"
+                placeholder="Enter your username"
+                autocomplete="username"
+                class="w-full p-3 surface-border text-900"
+                [class.p-invalid]="loginForm.get('username')?.invalid && loginForm.get('username')?.touched"
+              />
             </span>
-            <small class="p-error block mt-1"
-              *ngIf="loginForm.get('username')?.invalid && loginForm.get('username')?.touched">
+            <small
+              class="p-error block mt-1"
+              *ngIf="loginForm.get('username')?.invalid && loginForm.get('username')?.touched"
+            >
               Username is required
             </small>
           </div>
 
           <!-- Password Field -->
           <div class="field">
-            <label for="password"
-              class="font-bold text-900 mb-2 block text-sm uppercase tracking-wider">Password</label>
+            <label for="password" class="font-bold text-900 mb-2 block text-sm uppercase tracking-wider"
+              >Password</label
+            >
             <span class="p-input-icon-left w-full">
               <i class="pi pi-lock z-2 text-gray-400"></i>
-              <p-password id="password" formControlName="password" [feedback]="false" [toggleMask]="true"
-                placeholder="Enter your password" styleClass="w-full" autocomplete="current-password"
+              <p-password
+                id="password"
+                formControlName="password"
+                [feedback]="false"
+                [toggleMask]="true"
+                placeholder="Enter your password"
+                styleClass="w-full"
+                autocomplete="current-password"
                 inputStyleClass="w-full p-3 pl-5 surface-border text-900"
-                [class.p-invalid]="loginForm.get('password')?.invalid && loginForm.get('password')?.touched">
+                [class.p-invalid]="loginForm.get('password')?.invalid && loginForm.get('password')?.touched"
+              >
               </p-password>
             </span>
-            <small class="p-error block mt-1"
-              *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched">
+            <small
+              class="p-error block mt-1"
+              *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched"
+            >
               Password is required
             </small>
           </div>
@@ -118,18 +143,24 @@
               <label for="remember" class="text-700 cursor-pointer text-sm font-semibold">Remember me</label>
             </div>
             <a href="#" class="text-primary no-underline hover:text-primary-dark transition-colors text-sm font-bold">
-              Forgot password? </a>
+              Forgot password?
+            </a>
           </div>
 
           <!-- Error Message -->
           <p-message severity="error" [text]="errorMessage" *ngIf="errorMessage" styleClass="w-full mb-2"></p-message>
 
           <!-- Sign In Button -->
-          <p-button label="Sign In" type="submit" [loading]="loading" styleClass="w-full p-button-lg"
-            [disabled]="loginForm.invalid" (onClick)="gotoDashboard()">
+          <p-button
+            label="Sign In"
+            type="submit"
+            [loading]="loading"
+            styleClass="w-full p-button-lg"
+            [disabled]="loginForm.invalid"
+            (onClick)="gotoDashboard()"
+          >
           </p-button>
         </form>
-
       </div>
 
       <!-- Security Notice -->

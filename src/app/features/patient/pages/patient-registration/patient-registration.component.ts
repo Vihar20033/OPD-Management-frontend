@@ -1,4 +1,5 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, DestroyRef, ChangeDetectorRef } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, FormArray, Validators } from '@angular/forms';
 import { CardModule } from 'primeng/card';
@@ -12,6 +13,8 @@ import { MessageService } from 'primeng/api';
 import { ToastModule } from 'primeng/toast';
 import { PatientService } from '../../services/patient.service';
 import { Router } from '@angular/router';
+import { Observable, of, take } from 'rxjs';
+import { map, switchMap, filter } from 'rxjs/operators';
 import { Patient } from '../../../../core/models/patient.model';
 import { ErrorHandlerService } from '../../../../core/services/error-handler.service';
 
@@ -19,7 +22,11 @@ import { DialogModule } from 'primeng/dialog';
 import { KeyFilterModule } from 'primeng/keyfilter';
 import { ChipsModule } from 'primeng/chips';
 import { CheckboxModule } from 'primeng/checkbox';
-import { GENDER_OPTIONS, BLOOD_GROUP_OPTIONS, RELATIONSHIP_OPTIONS } from '../../../../core/constants/patient.constants';
+import {
+  GENDER_OPTIONS,
+  BLOOD_GROUP_OPTIONS,
+  RELATIONSHIP_OPTIONS,
+} from '../../../../core/constants/patient.constants';
 import { AutoNextDirective } from '../../../../shared/directives/auto-next.directive';
 import { PhonePipe } from '../../../../shared/pipes/phone.pipe';
 
@@ -42,7 +49,7 @@ import { PhonePipe } from '../../../../shared/pipes/phone.pipe';
     ChipsModule,
     CheckboxModule,
     AutoNextDirective,
-    PhonePipe
+    PhonePipe,
   ],
   providers: [MessageService],
   templateUrl: './patient-registration.component.html',
@@ -60,6 +67,7 @@ export class PatientRegistrationComponent implements OnInit {
   public registeredPatient: Patient | null = null;
   maxDate: Date = new Date();
   isDuplicate: boolean = false;
+  private destroyRef = inject(DestroyRef);
 
   constructor(
     private fb: FormBuilder,
@@ -67,6 +75,7 @@ export class PatientRegistrationComponent implements OnInit {
 
     private messageService: MessageService,
     public router: Router,
+    private cdr: ChangeDetectorRef,
   ) {
     this.registrationForm = this.fb.group({
       fullName: ['', [Validators.required, Validators.minLength(3)]],
@@ -95,20 +104,31 @@ export class PatientRegistrationComponent implements OnInit {
   }
 
   setupDuplicateCheck(): void {
-    this.registrationForm.get('phone')?.valueChanges.subscribe((phone: string) => {
-      if (phone && phone.length === 10) {
-        this.patientService.patients$.subscribe(patients => {
-          const existing = patients.find(p => p.phone === phone);
-          this.isDuplicate = !!existing;
-        });
-      } else {
-        this.isDuplicate = false;
-      }
+    this.registrationForm.get('phone')?.valueChanges.pipe(
+      takeUntilDestroyed(this.destroyRef),
+      filter((phone: string) => !!phone && phone.length === 10),
+      switchMap((phone: string) => this.patientService.patients$.pipe(
+        take(1),
+        map(patients => ({ phone, isDuplicate: patients.some(p => p.phone === phone) }))
+      ))
+    ).subscribe(({ isDuplicate }) => {
+      this.isDuplicate = isDuplicate;
+      this.cdr.markForCheck();
+    });
+
+    this.registrationForm.get('phone')?.valueChanges.pipe(
+      takeUntilDestroyed(this.destroyRef),
+      filter((phone: string) => !phone || phone.length !== 10)
+    ).subscribe(() => {
+      this.isDuplicate = false;
+      this.cdr.markForCheck();
     });
   }
 
   setupAgeCalculation(): void {
-    this.registrationForm.get('dob')?.valueChanges.subscribe((dob: Date) => {
+    this.registrationForm.get('dob')?.valueChanges.pipe(
+      takeUntilDestroyed(this.destroyRef)
+    ).subscribe((dob: Date) => {
       if (dob) {
         const today = new Date();
         const birthDate = new Date(dob);
@@ -118,10 +138,10 @@ export class PatientRegistrationComponent implements OnInit {
           age--;
         }
         this.registrationForm.get('age')?.setValue(age);
+        this.cdr.markForCheck();
       }
     });
   }
-
 
   get medicalHistory(): FormArray {
     return this.registrationForm.get('medicalHistory') as FormArray;
@@ -150,7 +170,7 @@ export class PatientRegistrationComponent implements OnInit {
       return;
     }
 
-    this.patientService.registerPatient(this.registrationForm.value).subscribe({
+    this.patientService.registerPatient(this.registrationForm.value).pipe(take(1)).subscribe({
       next: (patient: Patient) => {
         this.messageService.add({
           severity: 'success',

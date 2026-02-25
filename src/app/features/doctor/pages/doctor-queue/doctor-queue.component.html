@@ -4,7 +4,8 @@
       <h1 class="text-2xl font-bold text-900 m-0">Patient Queue</h1>
       <p class="text-500 text-sm mt-1">Manage current patient flow and consultations</p>
     </div>
-    <div class="flex gap-2">
+    <div class="flex gap-3 align-items-center">
+
       <p-button label="Refresh" icon="pi pi-refresh" styleClass="p-button-text font-semibold"></p-button>
     </div>
   </div>
@@ -14,7 +15,6 @@
     <p-table #dt [value]="queue" [paginator]="true" [rows]="10"
       [globalFilterFields]="['tokenNumber', 'patientName', 'department', 'visitType', 'status']"
       styleClass="clinical-table" responsiveLayout="scroll">
-
       <ng-template pTemplate="caption">
         <div class="flex justify-content-between align-items-center">
           <h3 class="m-0 text-900 font-bold text-base">Waiting List</h3>
@@ -42,12 +42,16 @@
 
       <ng-template pTemplate="body" let-token>
         <tr [class.urgent-row]="token.priority === Priority.URGENT">
-          <td><span class="text-500 font-bold">#{{ token.queuePosition }}</span></td>
-          <td><span class="token-id">{{ token.tokenNumber }}</span></td>
+          <td>
+            <span class="text-500 font-bold">#{{ token.queuePosition }}</span>
+          </td>
+          <td>
+            <span class="token-id">{{ token.tokenNumber }}</span>
+          </td>
           <td>
             <div class="flex flex-column">
               <span class="font-semibold text-900">{{ token.patientName }}</span>
-              <span class="text-xs text-500">ID: {{ token.patientId.substring(0,8) }}</span>
+              <span class="text-xs text-500">ID: {{ token.patientId.substring(0, 8) }}</span>
             </div>
           </td>
           <td>

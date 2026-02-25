@@ -1,5 +1,5 @@
 export enum Priority {
-    URGENT = 'URGENT',
-    HIGH = 'HIGH',
-    NORMAL = 'NORMAL',
+  URGENT = 'URGENT',
+  HIGH = 'HIGH',
+  NORMAL = 'NORMAL',
 }

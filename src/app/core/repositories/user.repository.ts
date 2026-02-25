@@ -16,9 +16,7 @@ import { DataSyncService } from '../services/data-sync.service';
 @Injectable({
   providedIn: 'root',
 })
-
 export class UserRepository {
-
   private readonly STORAGE_KEY = 'opd_users';
 
   constructor(private dataSync: DataSyncService) {
@@ -26,7 +24,6 @@ export class UserRepository {
   }
 
   private init(): void {
-
     const savedUsers = this.dataSync.getItem<AppUser[]>(this.STORAGE_KEY, []);
 
     if (savedUsers.length === 0) {
@@ -39,7 +36,6 @@ export class UserRepository {
     const updatedUsers = [...savedUsers];
 
     MOCK_USERS.forEach(mockUser => {
-
       const existingIndex = updatedUsers.findIndex(u => u.username === mockUser.username);
 
       if (existingIndex === -1) {
@@ -48,11 +44,11 @@ export class UserRepository {
       } else {
         const existing = updatedUsers[existingIndex];
         // Sync important fields like department or role if missing/changed in mocks
-        if ((mockUser.department && !existing.department) || (mockUser.fullName !== existing.fullName)) {
+        if ((mockUser.department && !existing.department) || mockUser.fullName !== existing.fullName) {
           updatedUsers[existingIndex] = {
             ...existing,
             department: mockUser.department || existing.department,
-            fullName: mockUser.fullName
+            fullName: mockUser.fullName,
           };
           changed = true;
         }

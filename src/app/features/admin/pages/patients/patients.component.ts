@@ -37,7 +37,7 @@ import { UserStatus } from '../../../../core/models/enums/user-status.enum';
     AvatarModule,
     AgePipe,
     PhonePipe,
-    GenderIconPipe
+    GenderIconPipe,
   ],
   providers: [MessageService, ConfirmationService],
   templateUrl: './patients.component.html',
@@ -64,7 +64,7 @@ export class PatientsComponent implements OnInit {
     private patientService: PatientService,
     private messageService: MessageService,
     private confirmationService: ConfirmationService,
-  ) { }
+  ) {}
 
   ngOnInit() {
     this.loadPatients();
@@ -125,6 +125,13 @@ export class PatientsComponent implements OnInit {
   }
 
   getInitials(name: string): string {
-    return name ? name.split(' ').map(n => n[0]).join('').toUpperCase().substring(0, 2) : '??';
+    return name
+      ? name
+          .split(' ')
+          .map(n => n[0])
+          .join('')
+          .toUpperCase()
+          .substring(0, 2)
+      : '??';
   }
 }

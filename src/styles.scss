@@ -28,10 +28,10 @@
 
   /* --- Surfaces --- */
   --surface-card: #ffffff;
-  --surface-ground: #f0fdff;
+  --surface-ground: #f8fafc;
   --surface-section: #ffffff;
-  --surface-border: #e0f2fe;
-  --surface-hover: #f0fdff;
+  --surface-border: #e2e8f0;
+  --surface-hover: #f1f5f9;
 
   /* --- Text --- */
   --text-color: #0f172a;
@@ -41,7 +41,7 @@
   /* --- Gradients --- */
   --bg-gradient: linear-gradient(135deg, #0e7490 0%, #0891b2 50%, #06b6d4 100%);
   --sidebar-gradient: linear-gradient(180deg, #0c1a2e 0%, #0f2744 40%, #0e3a5c 100%);
-  --header-gradient: linear-gradient(90deg, rgba(255, 255, 255, 0.98) 0%, rgba(240, 253, 255, 0.98) 100%);
+  --header-gradient: #ffffff;
 
   /* --- Glass --- */
   --glass-bg: rgba(255, 255, 255, 0.92);
@@ -53,8 +53,8 @@
   --sidebar-width: 280px;
   --sidebar-collapsed-width: 88px;
   --sidebar-bg: #0c1a2e;
-  --sidebar-item-hover: rgba(8, 145, 178, 0.15);
-  --sidebar-item-active: rgba(8, 145, 178, 0.25);
+  --sidebar-item-hover: rgba(255, 255, 255, 0.1);
+  --sidebar-item-active: rgba(255, 255, 255, 0.15);
 }
 
 /* ============================================================
@@ -68,14 +68,20 @@
 
 body {
   margin: 0;
-  font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family:
+    'Outfit',
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
   background-color: var(--surface-ground);
   color: var(--text-color);
   font-size: 1rem;
   line-height: 1.5;
 }
 
-/* Ensure PrimeNG text utilities are readable on light teal background */
+/* Ensure PrimeNG text utilities are readable on light background */
 .text-900 {
   color: #0f172a !important;
 }
@@ -125,10 +131,10 @@ a {
   box-shadow: var(--card-shadow);
   border: 1px solid var(--surface-border);
   background: var(--surface-card);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transition: box-shadow 0.2s ease;
 
   &:hover {
-    box-shadow: 0 8px 32px rgba(8, 145, 178, 0.15), 0 2px 8px rgba(0, 0, 0, 0.06);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
   }
 
   .p-card-title {
@@ -178,12 +184,11 @@ a {
   }
 
   &:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(8, 145, 178, 0.4) !important;
+    box-shadow: 0 6px 16px rgba(14, 165, 233, 0.2) !important;
   }
 
   &:active {
-    transform: translateY(0);
+    opacity: 0.9;
   }
 
   /* Solid success/warning/danger — only when NOT text/outlined/link */
@@ -220,7 +225,6 @@ a {
 
     &:hover {
       background: rgba(244, 63, 94, 0.08) !important;
-      transform: scale(1.1);
       box-shadow: none !important;
     }
   }
@@ -230,12 +234,14 @@ a {
   border-radius: 10px;
   padding: 0.75rem 1rem;
   border: 1.5px solid var(--surface-border);
-  transition: border-color 0.2s, box-shadow 0.2s;
-  background: #f8fffe;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+  background: #ffffff;
 
   &:enabled:focus {
     border-color: var(--primary-color);
-    box-shadow: 0 0 0 3px rgba(8, 145, 178, 0.15);
+    box-shadow: 0 0 0 3px rgba(8, 145, 178, 0.1);
     background: #ffffff;
   }
 }
@@ -260,24 +266,24 @@ a {
 
 .p-datatable {
   .p-datatable-thead>tr>th {
-    background: linear-gradient(135deg, #f0fdff 0%, #e0f2fe 100%);
-    color: var(--primary-dark);
-    font-weight: 800;
+    background: #f8fafc;
+    color: var(--text-color);
+    font-weight: 700;
     font-size: 0.75rem;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.05em;
     text-transform: uppercase;
-    border-bottom: 2px solid var(--primary-100);
+    border-bottom: 2px solid var(--surface-border);
   }
 
   .p-datatable-tbody>tr {
-    transition: background 0.15s ease;
+    transition: background 0.1s ease;
 
     &:hover {
-      background: #f0fdff !important;
+      background: #f8fafc !important;
     }
 
     &:nth-child(even) {
-      background: #fafeff;
+      background: #ffffff;
     }
   }
 }
@@ -311,7 +317,7 @@ a {
   padding: 1.5rem;
   position: relative;
   overflow: hidden;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transition: box-shadow 0.2s ease;
 
   &::before {
     content: '';
@@ -326,8 +332,7 @@ a {
   }
 
   &:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
   }
 
   &.stat-teal {
@@ -499,8 +504,8 @@ a {
   background: var(--surface-ground);
 }
 
-::-webkit-scrollbar-thumb {
-  background: #a5f3fc;
+::webkit-scrollbar-thumb {
+  background: #cbd5e1;
   border-radius: 10px;
 }
 
@@ -559,7 +564,6 @@ a {
   }
 }
 
-
 @media (min-width: 768px) and (max-width: 1023px) {
   .main-content {
     padding: 1.5rem;
@@ -610,11 +614,15 @@ html {
 }
 
 .shadow-md {
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 2px 4px -1px rgba(0, 0, 0, 0.06);
 }
 
 .shadow-lg {
-  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  box-shadow:
+    0 10px 15px -3px rgba(0, 0, 0, 0.1),
+    0 4px 6px -2px rgba(0, 0, 0, 0.05);
 }
 
 .transition-all {
@@ -718,7 +726,6 @@ html {
 
       &:hover {
         background: #0284c7;
-        transform: rotate(90deg) scale(1.1);
         box-shadow: 0 6px 16px rgba(14, 165, 233, 0.4);
       }
     }

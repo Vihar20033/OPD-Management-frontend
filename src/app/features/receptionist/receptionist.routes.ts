@@ -38,13 +38,15 @@ export const receptionistRoutes: Routes = [
   },
   {
     path: 'vitals',
-    loadComponent: () => import('../nursing/pages/vitals-entry/vitals-entry.component').then(m => m.VitalsEntryComponent),
+    loadComponent: () =>
+      import('../nursing/pages/vitals-entry/vitals-entry.component').then(m => m.VitalsEntryComponent),
     canActivate: [authGuard, roleGuard],
     data: { roles: [UserRole.RECEPTIONIST, UserRole.DOCTOR] },
   },
   {
     path: 'vitals/:patientId',
-    loadComponent: () => import('../nursing/pages/vitals-entry/vitals-entry.component').then(m => m.VitalsEntryComponent),
+    loadComponent: () =>
+      import('../nursing/pages/vitals-entry/vitals-entry.component').then(m => m.VitalsEntryComponent),
     canActivate: [authGuard, roleGuard],
     data: { roles: [UserRole.RECEPTIONIST, UserRole.DOCTOR] },
   },
@@ -56,7 +58,8 @@ export const receptionistRoutes: Routes = [
   },
   {
     path: 'prescriptions',
-    loadComponent: () => import('../doctor/pages/prescription-list/prescription-list.component').then(m => m.PrescriptionListComponent),
+    loadComponent: () =>
+      import('../doctor/pages/prescription-list/prescription-list.component').then(m => m.PrescriptionListComponent),
     canActivate: [authGuard, roleGuard],
     data: { roles: [UserRole.RECEPTIONIST, UserRole.DOCTOR] },
   },

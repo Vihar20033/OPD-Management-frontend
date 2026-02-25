@@ -13,6 +13,7 @@ import { User } from '../../core/models/user.model';
 import { Appointment } from '../../core/models/appointment.model';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
+import { DAILY_VISITS_CHART_OPTIONS, DEMOGRAPHIC_CHART_OPTIONS, WORKLOAD_CHART_OPTIONS } from '../../core/constants/dashboard.constants';
 
 interface ChartOptions {
   maintainAspectRatio?: boolean;
@@ -72,32 +73,9 @@ export class DashboardComponent implements OnInit {
   }
 
   private initChartOptions(): void {
-    this.chartOptions = {
-      maintainAspectRatio: false,
-      aspectRatio: 0.6,
-      plugins: { legend: { display: false } },
-      scales: {
-        x: { grid: { display: false }, ticks: { color: '#94a3b8' } },
-        y: { grid: { color: '#f1f5f9' }, ticks: { color: '#94a3b8' } },
-      },
-    };
-
-    this.demographicOptions = {
-      plugins: {
-        legend: { position: 'bottom', labels: { usePointStyle: true, color: '#64748b' } },
-      },
-      cutout: '60%',
-    };
-
-    this.workloadOptions = {
-      maintainAspectRatio: false,
-      aspectRatio: 0.8,
-      plugins: { legend: { labels: { color: '#64748b' } } },
-      scales: {
-        x: { stacked: false, grid: { display: false }, ticks: { color: '#94a3b8' } },
-        y: { stacked: false, grid: { color: '#f1f5f9' }, ticks: { color: '#94a3b8' } },
-      },
-    };
+    this.chartOptions = DAILY_VISITS_CHART_OPTIONS;
+    this.demographicOptions = DEMOGRAPHIC_CHART_OPTIONS;
+    this.workloadOptions = WORKLOAD_CHART_OPTIONS;
   }
 
   public getStatusSeverity(status: string): 'success' | 'info' | 'warning' | 'danger' {

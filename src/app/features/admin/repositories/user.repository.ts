@@ -14,81 +14,77 @@ import { DataSyncService } from '../../../core/services/data-sync.service';
  * This layer acts as a "Fake Backend" for the demo.
  */
 @Injectable({
-    providedIn: 'root',
+  providedIn: 'root',
 })
-
 export class UserRepository {
+  private readonly STORAGE_KEY = 'opd_users';
 
-    private readonly STORAGE_KEY = 'opd_users';
+  constructor(private dataSync: DataSyncService) {
+    this.init();
+  }
 
-    constructor(private dataSync: DataSyncService) {
-        this.init();
+  /**
+   * Initialize storage with mock users if empty
+   * Synchronizes existing users with mock data fields (e.g. adding new departments)
+   */
+  private init(): void {
+    const savedUsers = this.dataSync.getItem<AppUser[]>(this.STORAGE_KEY, []);
+
+    if (savedUsers.length === 0) {
+      this.saveUsers(MOCK_USERS);
+      return;
     }
 
-    /**
-     * Initialize storage with mock users if empty
-     * Synchronizes existing users with mock data fields (e.g. adding new departments)
-     */
-    private init(): void {
+    // Sync logic: Ensure default accounts have correct fields if they exist
+    let changed = false;
+    const updatedUsers = [...savedUsers];
 
-        const savedUsers = this.dataSync.getItem<AppUser[]>(this.STORAGE_KEY, []);
+    MOCK_USERS.forEach(mockUser => {
+      const existingIndex = updatedUsers.findIndex(u => u.username === mockUser.username);
 
-        if (savedUsers.length === 0) {
-            this.saveUsers(MOCK_USERS);
-            return;
+      if (existingIndex === -1) {
+        updatedUsers.push(mockUser);
+        changed = true;
+      } else {
+        const existing = updatedUsers[existingIndex];
+        // Sync important fields if missing/changed in mocks
+        const hasChanged =
+          (mockUser.department && !existing.department) ||
+          mockUser.fullName !== existing.fullName ||
+          mockUser.phone !== existing.phone ||
+          mockUser.age !== existing.age ||
+          mockUser.gender !== existing.gender;
+
+        if (hasChanged) {
+          updatedUsers[existingIndex] = {
+            ...existing,
+            department: mockUser.department || existing.department,
+            fullName: mockUser.fullName,
+            phone: mockUser.phone || existing.phone,
+            age: mockUser.age || existing.age,
+            gender: mockUser.gender || existing.gender,
+          };
+          changed = true;
         }
+      }
+    });
 
-        // Sync logic: Ensure default accounts have correct fields if they exist
-        let changed = false;
-        const updatedUsers = [...savedUsers];
-
-        MOCK_USERS.forEach(mockUser => {
-
-            const existingIndex = updatedUsers.findIndex(u => u.username === mockUser.username);
-
-            if (existingIndex === -1) {
-                updatedUsers.push(mockUser);
-                changed = true;
-            } else {
-                const existing = updatedUsers[existingIndex];
-                // Sync important fields if missing/changed in mocks
-                const hasChanged =
-                    (mockUser.department && !existing.department) ||
-                    (mockUser.fullName !== existing.fullName) ||
-                    (mockUser.phone !== existing.phone) ||
-                    (mockUser.age !== existing.age) ||
-                    (mockUser.gender !== existing.gender);
-
-                if (hasChanged) {
-                    updatedUsers[existingIndex] = {
-                        ...existing,
-                        department: mockUser.department || existing.department,
-                        fullName: mockUser.fullName,
-                        phone: mockUser.phone || existing.phone,
-                        age: mockUser.age || existing.age,
-                        gender: mockUser.gender || existing.gender
-                    };
-                    changed = true;
-                }
-            }
-        });
-
-        if (changed) {
-            this.saveUsers(updatedUsers);
-        }
+    if (changed) {
+      this.saveUsers(updatedUsers);
     }
+  }
 
-    /**
-     * Get all users from storage
-     */
-    public getUsers(): AppUser[] {
-        return this.dataSync.getItem<AppUser[]>(this.STORAGE_KEY, MOCK_USERS);
-    }
+  /**
+   * Get all users from storage
+   */
+  public getUsers(): AppUser[] {
+    return this.dataSync.getItem<AppUser[]>(this.STORAGE_KEY, MOCK_USERS);
+  }
 
-    /**
-     * Persist user list to storage
-     */
-    public saveUsers(users: AppUser[]): void {
-        this.dataSync.setItem(this.STORAGE_KEY, users);
-    }
+  /**
+   * Persist user list to storage
+   */
+  public saveUsers(users: AppUser[]): void {
+    this.dataSync.setItem(this.STORAGE_KEY, users);
+  }
 }

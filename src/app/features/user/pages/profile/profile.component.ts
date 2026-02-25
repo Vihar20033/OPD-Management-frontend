@@ -21,5 +21,5 @@ export class ProfileComponent implements OnInit {
     this.currentUser$ = this.authService.currentUser$;
   }
 
-  ngOnInit() { }
+  ngOnInit() {}
 }

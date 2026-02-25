@@ -28,7 +28,6 @@
 }
 
 @keyframes float {
-
   0%,
   100% {
     transform: translateY(0) rotate(0deg);
@@ -44,9 +43,8 @@
 }
 
 ::ng-deep {
-
   // Input with icon - proper padding
-  .p-input-icon-left>.p-inputtext {
+  .p-input-icon-left > .p-inputtext {
     padding-left: 2.5rem !important;
   }
 
@@ -187,7 +185,7 @@
       pointer-events: none;
     }
 
-    >div {
+    > div {
       position: relative;
       z-index: 1;
     }

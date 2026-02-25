@@ -6,7 +6,7 @@
       <p class="text-600 m-0 text-sm">Welcome back to your system management hub</p>
     </div>
     <div class="flex gap-2">
-      <p-tag severity="info" [value]="(today | date:'MMM d, y') ?? ''" styleClass="px-3 py-1 font-semibold"></p-tag>
+      <p-tag severity="info" [value]="(today | date: 'MMM d, y') ?? ''" styleClass="px-3 py-1 font-semibold"></p-tag>
     </div>
   </div>
 
@@ -15,8 +15,10 @@
     <div *ngFor="let stat of data.stats" class="col-12 md:col-6 lg:col-3">
       <p-card styleClass="shadow-2 border-round-xl hover:shadow-4 transition-all">
         <div class="flex justify-content-between align-items-center mb-3">
-          <div class="flex align-items-center justify-content-center border-round-lg w-3rem h-3rem"
-            [ngClass]="stat.bg || ''">
+          <div
+            class="flex align-items-center justify-content-center border-round-lg w-3rem h-3rem"
+            [ngClass]="stat.bg || ''"
+          >
             <i [class]="'pi ' + stat.icon + ' text-xl'" [style.color]="'var(--' + stat.color + '-700)'"></i>
           </div>
           <div class="text-right">
@@ -39,9 +41,11 @@
       <p-card styleClass="shadow-2 border-round-xl h-full">
         <ng-template pTemplate="title">
           <div class="flex align-items-center gap-2">
-            <div class="w-2rem h-2rem border-round-lg flex align-items-center justify-content-center"
-              style="background: linear-gradient(135deg, #0891b2, #06b6d4);">
-              <i class="pi pi-chart-line text-white" style="font-size:0.75rem;"></i>
+            <div
+              class="w-2rem h-2rem border-round-lg flex align-items-center justify-content-center"
+              style="background: linear-gradient(135deg, #0891b2, #06b6d4)"
+            >
+              <i class="pi pi-chart-line text-white" style="font-size: 0.75rem"></i>
             </div>
             <span class="text-lg font-bold">Patient Inflow Today</span>
           </div>
@@ -55,9 +59,11 @@
       <p-card styleClass="shadow-2 border-round-xl h-full">
         <ng-template pTemplate="title">
           <div class="flex align-items-center gap-2">
-            <div class="w-2rem h-2rem border-round-lg flex align-items-center justify-content-center"
-              style="background: linear-gradient(135deg, #7c3aed, #8b5cf6);">
-              <i class="pi pi-chart-pie text-white" style="font-size:0.75rem;"></i>
+            <div
+              class="w-2rem h-2rem border-round-lg flex align-items-center justify-content-center"
+              style="background: linear-gradient(135deg, #7c3aed, #8b5cf6)"
+            >
+              <i class="pi pi-chart-pie text-white" style="font-size: 0.75rem"></i>
             </div>
             <span class="text-lg font-bold">Department Distribution</span>
           </div>
@@ -74,9 +80,11 @@
       <p-card styleClass="shadow-2 border-round-xl h-full">
         <ng-template pTemplate="title">
           <div class="flex align-items-center gap-2">
-            <div class="w-2rem h-2rem border-round-lg flex align-items-center justify-content-center"
-              style="background: linear-gradient(135deg, #059669, #10b981);">
-              <i class="pi pi-chart-bar text-white" style="font-size:0.75rem;"></i>
+            <div
+              class="w-2rem h-2rem border-round-lg flex align-items-center justify-content-center"
+              style="background: linear-gradient(135deg, #059669, #10b981)"
+            >
+              <i class="pi pi-chart-bar text-white" style="font-size: 0.75rem"></i>
             </div>
             <span class="text-lg font-bold">Department Workload</span>
           </div>
@@ -92,11 +100,12 @@
           <span class="text-lg font-bold">Recent Activity</span>
         </ng-template>
 
-        <div class="timeline-stream" style="max-height: 280px; overflow-y: auto; padding-right: 4px;">
+        <div class="timeline-stream" style="max-height: 280px; overflow-y: auto; padding-right: 4px">
           <div *ngFor="let activity of data.activities; let last = last" class="mb-4">
             <div class="flex align-items-start gap-3 p-3 border-round-lg bg-50">
               <div
-                class="w-2rem h-2rem flex-shrink-0 flex align-items-center justify-content-center border-circle bg-white shadow-1">
+                class="w-2rem h-2rem flex-shrink-0 flex align-items-center justify-content-center border-circle bg-white shadow-1"
+              >
                 <i [class]="activity.icon + ' ' + (activity.color || 'text-primary') + ' text-sm'"></i>
               </div>
               <div class="flex-grow-1">
@@ -120,7 +129,8 @@
       <div class="col-6 md:col-4 lg:col-2">
         <div
           class="surface-card p-4 border-round-xl shadow-2 text-center hover:bg-primary-50 transition-all cursor-pointer border-1 surface-border group"
-          (click)="navigateToUser()">
+          (click)="navigateToUser()"
+        >
           <i class="pi pi-users text-2xl mb-2 text-primary"></i>
           <div class="font-semibold text-sm">Users</div>
         </div>
@@ -128,13 +138,12 @@
       <div class="col-6 md:col-4 lg:col-2">
         <div
           class="surface-card p-4 border-round-xl shadow-2 text-center hover:bg-primary-50 transition-all cursor-pointer border-1 surface-border group"
-          routerLink="/admin/patients">
+          routerLink="/admin/patients"
+        >
           <i class="pi pi-id-card text-2xl mb-2 text-primary"></i>
           <div class="font-semibold text-sm">Patients</div>
         </div>
       </div>
-
     </div>
   </div>
-
 </div>

@@ -36,10 +36,19 @@
             </div>
 
             <div class="flex gap-2 mt-4">
-              <p-button label="View Details" icon="pi pi-eye" styleClass="p-button-outlined"
-                (onClick)="viewAppointmentDetails(appointment.id)"></p-button>
-              <p-button label="Cancel" icon="pi pi-times" severity="danger" styleClass="p-button-outlined"
-                (onClick)="cancelAppointment(appointment.id)"></p-button>
+              <p-button
+                label="View Details"
+                icon="pi pi-eye"
+                styleClass="p-button-outlined"
+                (onClick)="viewAppointmentDetails(appointment.id)"
+              ></p-button>
+              <p-button
+                label="Cancel"
+                icon="pi pi-times"
+                severity="danger"
+                styleClass="p-button-outlined"
+                (onClick)="cancelAppointment(appointment.id)"
+              ></p-button>
             </div>
           </div>
         </div>
@@ -57,13 +66,20 @@
     <div class="col-12 lg:col-4">
       <p-card header="Quick Actions" styleClass="border-round-xl border-1 border-200 mb-4">
         <div class="flex flex-column gap-3">
-          <p-button label="Book Appointment" icon="pi pi-calendar-plus" styleClass="w-full"
-            (onClick)="bookAppointment()"></p-button>
-          <p-button label="My Profile" icon="pi pi-user" styleClass="w-full p-button-outlined"
-            routerLink="/profile"></p-button>
+          <p-button
+            label="Book Appointment"
+            icon="pi pi-calendar-plus"
+            styleClass="w-full"
+            (onClick)="bookAppointment()"
+          ></p-button>
+          <p-button
+            label="My Profile"
+            icon="pi pi-user"
+            styleClass="w-full p-button-outlined"
+            routerLink="/profile"
+          ></p-button>
         </div>
       </p-card>
     </div>
   </div>
-
 </div>

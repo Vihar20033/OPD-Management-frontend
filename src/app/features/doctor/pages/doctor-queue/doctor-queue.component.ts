@@ -19,7 +19,7 @@ import { TokenStatus } from '../../../../core/models/enums/token-status.enum';
 import { Priority } from '../../../../core/models/enums/priority.enum';
 import { RouterModule } from '@angular/router';
 import { Observable, combineLatest, of } from 'rxjs';
-import { map, switchMap, filter, tap } from 'rxjs/operators';
+import { map, switchMap, filter, tap, take, shareReplay } from 'rxjs/operators';
 
 import { ErrorHandlerService } from '../../../../core/services/error-handler.service';
 
@@ -70,7 +70,6 @@ export class DoctorQueueComponent implements OnInit {
 
   constructor(
     private readonly opdService: OpdService,
-    private readonly appointmentService: AppointmentService,
     private readonly authService: AuthService,
     private readonly router: Router,
   ) { }
@@ -88,7 +87,8 @@ export class DoctorQueueComponent implements OnInit {
           // If currentToken was set but it's no longer in the filtered queue (completed/cancelled)
           this.currentToken = null;
         }
-      })
+      }),
+      shareReplay(1),
     );
   }
 
@@ -101,17 +101,20 @@ export class DoctorQueueComponent implements OnInit {
 
   completeConsultation(): void {
     if (this.currentToken) {
-      this.opdService.completeVisit(this.currentToken.id, this.diagnosis, this.notes).subscribe({
-        next: () => {
-          this.showConsultationDialog = false;
-          this.currentToken = null;
-          this.diagnosis = '';
-          this.notes = '';
-        },
-        error: () => {
-          // Error is handled by global interceptor
-        },
-      });
+      this.opdService
+        .completeVisit(this.currentToken.id, this.diagnosis, this.notes)
+        .pipe(take(1))
+        .subscribe({
+          next: () => {
+            this.showConsultationDialog = false;
+            this.currentToken = null;
+            this.diagnosis = '';
+            this.notes = '';
+          },
+          error: () => {
+            // Error is handled by global interceptor
+          },
+        });
     }
   }
 
@@ -122,21 +125,31 @@ export class DoctorQueueComponent implements OnInit {
 
   public getStatusSeverity(status: TokenStatus): string {
     switch (status) {
-      case TokenStatus.CHECKED_IN: return 'success';
-      case TokenStatus.IN_CONSULTATION: return 'warning';
-      case TokenStatus.COMPLETED: return 'success';
-      case TokenStatus.CANCELLED: return 'danger';
-      default: return 'info';
+      case TokenStatus.CHECKED_IN:
+        return 'success';
+      case TokenStatus.IN_CONSULTATION:
+        return 'warning';
+      case TokenStatus.COMPLETED:
+        return 'success';
+      case TokenStatus.CANCELLED:
+        return 'danger';
+      default:
+        return 'info';
     }
   }
 
   public getStatusColor(status: TokenStatus): string {
     switch (status) {
-      case TokenStatus.CHECKED_IN: return '#22c55e';
-      case TokenStatus.IN_CONSULTATION: return '#f59e0b';
-      case TokenStatus.COMPLETED: return '#10b981';
-      case TokenStatus.CANCELLED: return '#ef4444';
-      default: return '#94a3b8';
+      case TokenStatus.CHECKED_IN:
+        return '#22c55e';
+      case TokenStatus.IN_CONSULTATION:
+        return '#f59e0b';
+      case TokenStatus.COMPLETED:
+        return '#10b981';
+      case TokenStatus.CANCELLED:
+        return '#ef4444';
+      default:
+        return '#94a3b8';
     }
   }
 

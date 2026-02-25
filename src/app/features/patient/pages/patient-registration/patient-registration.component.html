@@ -9,21 +9,30 @@
         <div class="grid">
           <div class="col-12 md:col-6 lg:col-8 field pt-3">
             <span class="p-float-label">
-              <i class="pi pi-user mr-2 text-primary"
-                style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); z-index: 1"></i>
+              <i
+                class="pi pi-user mr-2 text-primary"
+                style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); z-index: 1"
+              ></i>
               <input pInputText id="fullName" formControlName="fullName" style="padding-left: 35px" />
               <label for="fullName" style="margin-left: 25px">Full Name *</label>
             </span>
-            <small class="p-error"
-              *ngIf="registrationForm.get('fullName')?.invalid && registrationForm.get('fullName')?.touched">
+            <small
+              class="p-error"
+              *ngIf="registrationForm.get('fullName')?.invalid && registrationForm.get('fullName')?.touched"
+            >
               Full name is required (min 3 characters).
             </small>
           </div>
 
           <div class="col-12 md:col-6 lg:col-4 field pt-3">
             <span class="p-float-label">
-              <p-calendar id="dob" formControlName="dob" [showIcon]="true" [maxDate]="maxDate"
-                appendTo="body"></p-calendar>
+              <p-calendar
+                id="dob"
+                formControlName="dob"
+                [showIcon]="true"
+                [maxDate]="maxDate"
+                appendTo="body"
+              ></p-calendar>
               <label for="dob">Date of Birth</label>
             </span>
           </div>
@@ -37,8 +46,14 @@
 
           <div class="col-12 md:col-4 lg:col-3 field pt-3">
             <span class="p-float-label">
-              <p-dropdown id="gender" formControlName="gender" [options]="genders" optionLabel="label"
-                optionValue="value" placeholder="Select Gender"></p-dropdown>
+              <p-dropdown
+                id="gender"
+                formControlName="gender"
+                [options]="genders"
+                optionLabel="label"
+                optionValue="value"
+                placeholder="Select Gender"
+              ></p-dropdown>
               <label for="gender">Gender *</label>
             </span>
           </div>
@@ -48,8 +63,10 @@
               <input pInputText id="phone" formControlName="phone" pKeyFilter="num" maxlength="10" />
               <label for="phone">Phone Number *</label>
             </span>
-            <small class="p-error"
-              *ngIf="registrationForm.get('phone')?.invalid && registrationForm.get('phone')?.touched">
+            <small
+              class="p-error"
+              *ngIf="registrationForm.get('phone')?.invalid && registrationForm.get('phone')?.touched"
+            >
               Valid 10-digit phone number is required.
             </small>
             <small class="p-warning" *ngIf="isDuplicate"> This phone number is already registered. </small>
@@ -60,12 +77,17 @@
               <input pInputText id="email" formControlName="email" />
               <label for="email">Email</label>
             </span>
-            <small class="p-error"
-              *ngIf="registrationForm.get('email')?.invalid && registrationForm.get('email')?.touched && registrationForm.get('email')?.errors?.['pattern']">
+            <small
+              class="p-error"
+              *ngIf="
+                registrationForm.get('email')?.invalid &&
+                registrationForm.get('email')?.touched &&
+                registrationForm.get('email')?.errors?.['pattern']
+              "
+            >
               Invalid email format (e.g., user&#64;example.com).
             </small>
           </div>
-
 
           <div class="col-12 md:col-6 field pt-3">
             <span class="p-float-label">
@@ -89,8 +111,14 @@
         <div class="grid">
           <div class="col-12 md:col-4 field pt-3">
             <span class="p-float-label">
-              <p-dropdown id="bloodGroup" formControlName="bloodGroup" [options]="bloodGroups" optionLabel="label"
-                optionValue="value" placeholder="Select Blood Group"></p-dropdown>
+              <p-dropdown
+                id="bloodGroup"
+                formControlName="bloodGroup"
+                [options]="bloodGroups"
+                optionLabel="label"
+                optionValue="value"
+                placeholder="Select Blood Group"
+              ></p-dropdown>
               <label for="bloodGroup">Blood Group</label>
             </span>
           </div>
@@ -107,13 +135,22 @@
         <div class="mt-4">
           <div class="flex justify-content-between align-items-center mb-3">
             <h4 class="m-0 text-700 font-semibold"><i class="pi pi-history mr-2"></i>Medical History</h4>
-            <button type="button" pButton label="Add Entry" icon="pi pi-plus" class="p-button-text p-button-sm"
-              (click)="addHistory()"></button>
+            <button
+              type="button"
+              pButton
+              label="Add Entry"
+              icon="pi pi-plus"
+              class="p-button-text p-button-sm"
+              (click)="addHistory()"
+            ></button>
           </div>
 
           <div formArrayName="medicalHistory">
-            <div *ngFor="let history of medicalHistory.controls; let i = index" [formGroupName]="i"
-              class="history-item grid p-3 mb-3">
+            <div
+              *ngFor="let history of medicalHistory.controls; let i = index"
+              [formGroupName]="i"
+              class="history-item grid p-3 mb-3"
+            >
               <div class="col-12 md:col-4 field mb-0">
                 <span class="p-float-label">
                   <input pInputText id="condition-{{ i }}" formControlName="condition" />
@@ -122,8 +159,13 @@
               </div>
               <div class="col-12 md:col-3 field mb-0">
                 <span class="p-float-label">
-                  <p-calendar id="date-{{ i }}" formControlName="diagnosedDate" [showIcon]="true" [maxDate]="maxDate"
-                    appendTo="body"></p-calendar>
+                  <p-calendar
+                    id="date-{{ i }}"
+                    formControlName="diagnosedDate"
+                    [showIcon]="true"
+                    [maxDate]="maxDate"
+                    appendTo="body"
+                  ></p-calendar>
                   <label for="date-{{ i }}">Date</label>
                 </span>
               </div>
@@ -134,8 +176,13 @@
                 </span>
               </div>
               <div class="col-12 md:col-1 flex align-items-center justify-content-center">
-                <button type="button" pButton icon="pi pi-times" class="p-button-rounded p-button-danger p-button-text"
-                  (click)="removeHistory(i)"></button>
+                <button
+                  type="button"
+                  pButton
+                  icon="pi pi-times"
+                  class="p-button-rounded p-button-danger p-button-text"
+                  (click)="removeHistory(i)"
+                ></button>
               </div>
             </div>
           </div>
@@ -160,8 +207,14 @@
           </div>
           <div class="col-12 md:col-4 field pt-3">
             <span class="p-float-label">
-              <p-dropdown id="ec-relationship" formControlName="relationship" [options]="relationships"
-                optionLabel="label" optionValue="value" placeholder="Select Relationship"></p-dropdown>
+              <p-dropdown
+                id="ec-relationship"
+                formControlName="relationship"
+                [options]="relationships"
+                optionLabel="label"
+                optionValue="value"
+                placeholder="Select Relationship"
+              ></p-dropdown>
               <label for="ec-relationship">Relationship *</label>
             </span>
           </div>
@@ -171,26 +224,48 @@
       <!-- Preferences Section -->
       <div class="col-12 field flex align-items-center pt-3">
         <p-checkbox formControlName="consent" binary="true" inputId="consent"></p-checkbox>
-        <label for="consent" class="ml-2 text-600">I hereby give consent for medical treatment and storage of
-          digital health records. *</label>
+        <label for="consent" class="ml-2 text-600"
+          >I hereby give consent for medical treatment and storage of digital health records. *</label
+        >
       </div>
 
       <div class="flex flex-column md:flex-row justify-content-end mt-4 gap-3">
-        <button type="button" pButton label="Discard" class="p-button-outlined p-button-secondary md:w-10rem"
-          (click)="router.navigate(['/patient/list'])"></button>
-        <button type="submit" pButton label="Complete Registration" icon="pi pi-check"
-          class="md:w-15rem p-button-raised shadow-lg" [disabled]="registrationForm.invalid"></button>
+        <button
+          type="button"
+          pButton
+          label="Discard"
+          class="p-button-outlined p-button-secondary md:w-10rem"
+          (click)="router.navigate(['/patient/list'])"
+        ></button>
+        <button
+          type="submit"
+          pButton
+          label="Complete Registration"
+          icon="pi pi-check"
+          class="md:w-15rem p-button-raised shadow-lg"
+          [disabled]="registrationForm.invalid"
+        ></button>
       </div>
     </form>
   </p-card>
 
   <!-- Success Dialog -->
-  <p-dialog header="Success" [(visible)]="displayQrDialog" [modal]="true" [style]="{ width: '450px' }"
-    [closable]="false" [draggable]="false" [resizable]="false" styleClass="premium-dialog">
+  <p-dialog
+    header="Success"
+    [(visible)]="displayQrDialog"
+    [modal]="true"
+    [style]="{ width: '450px' }"
+    [closable]="false"
+    [draggable]="false"
+    [resizable]="false"
+    styleClass="premium-dialog"
+  >
     <div class="text-center p-2">
       <div class="flex justify-content-center mb-4">
-        <div class="border-circle bg-green-100 p-4 inline-flex align-items-center justify-content-center"
-          style="width: 80px; height: 80px">
+        <div
+          class="border-circle bg-green-100 p-4 inline-flex align-items-center justify-content-center"
+          style="width: 80px; height: 80px"
+        >
           <i class="pi pi-check text-4xl text-green-600"></i>
         </div>
       </div>
@@ -199,7 +274,8 @@
       <p class="text-500 mb-4">The patient record has been successfully created.</p>
 
       <div
-        class="surface-ground border-round-xl p-4 mb-4 text-left border-1 border-200 shadow-sm transition-all hover:shadow-md">
+        class="surface-ground border-round-xl p-4 mb-4 text-left border-1 border-200 shadow-sm transition-all hover:shadow-md"
+      >
         <div class="flex align-items-center mb-3">
           <div class="text-500 w-8rem">Patient</div>
           <div class="font-bold text-900">{{ registeredPatient?.fullName }}</div>
@@ -214,10 +290,14 @@
         </div>
       </div>
 
-
       <div class="flex flex-column gap-3 mt-4">
-        <button pButton label="Finish and Continue" icon="pi pi-arrow-right" class="p-button-outlined"
-          (click)="closeQrDialog()"></button>
+        <button
+          pButton
+          label="Finish and Continue"
+          icon="pi pi-arrow-right"
+          class="p-button-outlined"
+          (click)="closeQrDialog()"
+        ></button>
       </div>
     </div>
   </p-dialog>

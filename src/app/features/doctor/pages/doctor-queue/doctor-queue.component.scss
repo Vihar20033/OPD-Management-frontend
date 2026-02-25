@@ -10,7 +10,7 @@
     border-bottom: 2px solid #f1f5f9;
   }
 
-  .p-datatable-thead>tr>th {
+  .p-datatable-thead > tr > th {
     background: #f8fafc;
     color: #64748b;
     font-size: 0.75rem;
@@ -21,14 +21,14 @@
     border-bottom: 2px solid #f1f5f9;
   }
 
-  .p-datatable-tbody>tr {
+  .p-datatable-tbody > tr {
     transition: all 0.2s;
 
     &:hover {
       background-color: #f1f5f9;
     }
 
-    >td {
+    > td {
       padding: 1rem;
       border-bottom: 1px solid #f1f5f9;
       font-weight: 600;
@@ -85,6 +85,6 @@
   }
 }
 
-.p-datatable .p-datatable-tbody>tr.emergency-row:hover {
+.p-datatable .p-datatable-tbody > tr.emergency-row:hover {
   background-color: #fecaca !important;
 }

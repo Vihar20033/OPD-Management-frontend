@@ -5,17 +5,27 @@
   <div class="max-w-7xl mx-auto">
     <!-- Header Section -->
     <div
-      class="flex flex-column md:flex-row justify-content-between align-items-start md:align-items-center mb-5 gap-3">
+      class="flex flex-column md:flex-row justify-content-between align-items-start md:align-items-center mb-5 gap-3"
+    >
       <div>
         <h1 class="text-4xl font-black text-900 m-0 tracking-tight">Main Registry</h1>
         <p class="text-600 m-0 font-medium">Global patient records and medical archival system</p>
       </div>
       <div class="flex gap-2">
-        <button pButton label="Export CSV" icon="pi pi-file-excel"
-          class="p-button-secondary font-bold px-4 py-3 border-round-lg shadow-sm" (click)="exportCSV()"></button>
-        <button pButton label="Initialize Patient" icon="pi pi-plus"
+        <button
+          pButton
+          label="Export CSV"
+          icon="pi pi-file-excel"
+          class="p-button-secondary font-bold px-4 py-3 border-round-lg shadow-sm"
+          (click)="exportCSV()"
+        ></button>
+        <button
+          pButton
+          label="Initialize Patient"
+          icon="pi pi-plus"
           class="p-button-primary font-bold shadow-2 px-4 py-3 border-round-lg"
-          routerLink="/receptionist/registration"></button>
+          routerLink="/receptionist/registration"
+        ></button>
       </div>
     </div>
 
@@ -23,36 +33,77 @@
     <div class="surface-card shadow-3 border-round-xl border-1 surface-border overflow-hidden">
       <!-- Table Filter Header -->
       <div
-        class="p-4 bg-white border-bottom-1 surface-border flex flex-column md:flex-row justify-content-between align-items-center gap-3">
+        class="p-4 bg-white border-bottom-1 surface-border flex flex-column md:flex-row justify-content-between align-items-center gap-3"
+      >
         <span class="p-input-icon-left w-full md:w-30rem">
           <i class="pi pi-search text-500"></i>
-          <input pInputText type="text" [(ngModel)]="searchValue" (input)="dt.filterGlobal(searchValue, 'contains')"
-            placeholder="Search by name, patient ID, or contact..." class="w-full professional-input h-3rem" />
+          <input
+            pInputText
+            type="text"
+            [(ngModel)]="searchValue"
+            (input)="dt.filterGlobal(searchValue, 'contains')"
+            placeholder="Search by name, patient ID, or contact..."
+            class="w-full professional-input h-3rem"
+          />
         </span>
         <div class="flex align-items-center gap-3">
           <span class="text-sm text-500 font-bold">Filters:</span>
-          <p-dropdown [options]="[{ label: 'All Records', value: null }, { label: 'Active', value: 'active' }]"
-            placeholder="Status" styleClass="w-10rem professional-input"></p-dropdown>
           <p-dropdown
-            [options]="[{ label: 'All Genders', value: null }, { label: 'Male', value: 'Male' }, { label: 'Female', value: 'Female' }]"
-            placeholder="Gender" styleClass="w-10rem professional-input"></p-dropdown>
+            [options]="[
+              { label: 'All Records', value: null },
+              { label: 'Active', value: 'active' },
+            ]"
+            placeholder="Status"
+            styleClass="w-10rem professional-input"
+          ></p-dropdown>
+          <p-dropdown
+            [options]="[
+              { label: 'All Genders', value: null },
+              { label: 'Male', value: 'Male' },
+              { label: 'Female', value: 'Female' },
+            ]"
+            placeholder="Gender"
+            styleClass="w-10rem professional-input"
+          ></p-dropdown>
         </div>
       </div>
 
-      <p-table #dt [value]="patients" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10, 20, 50]"
-        responsiveLayout="stack" breakpoint="960px" styleClass="p-datatable-professional">
+      <p-table
+        #dt
+        [value]="patients"
+        [paginator]="true"
+        [rows]="10"
+        [rowsPerPageOptions]="[10, 20, 50]"
+        responsiveLayout="stack"
+        breakpoint="960px"
+        styleClass="p-datatable-professional"
+      >
         <ng-template pTemplate="header">
           <tr>
-            <th class="bg-white border-bottom-2 text-700 uppercase text-xs font-black tracking-widest pl-4"
-              pSortableColumn="fullName">Patient Identity <p-sortIcon field="fullName"></p-sortIcon></th>
-            <th class="bg-white border-bottom-2 text-700 uppercase text-xs font-black tracking-widest"
-              pSortableColumn="id">Record ID <p-sortIcon field="id"></p-sortIcon></th>
-            <th class="bg-white border-bottom-2 text-700 uppercase text-xs font-black tracking-widest text-center"
-              pSortableColumn="phone">Access Contact <p-sortIcon field="phone"></p-sortIcon></th>
+            <th
+              class="bg-white border-bottom-2 text-700 uppercase text-xs font-black tracking-widest pl-4"
+              pSortableColumn="fullName"
+            >
+              Patient Identity <p-sortIcon field="fullName"></p-sortIcon>
+            </th>
+            <th
+              class="bg-white border-bottom-2 text-700 uppercase text-xs font-black tracking-widest"
+              pSortableColumn="id"
+            >
+              Record ID <p-sortIcon field="id"></p-sortIcon>
+            </th>
+            <th
+              class="bg-white border-bottom-2 text-700 uppercase text-xs font-black tracking-widest text-center"
+              pSortableColumn="phone"
+            >
+              Access Contact <p-sortIcon field="phone"></p-sortIcon>
+            </th>
             <th class="bg-white border-bottom-2 text-700 uppercase text-xs font-black tracking-widest text-center">
-              Demographics</th>
+              Demographics
+            </th>
             <th class="bg-white border-bottom-2 text-700 uppercase text-xs font-black tracking-widest text-right pr-4">
-              Operations</th>
+              Operations
+            </th>
           </tr>
         </ng-template>
 
@@ -60,8 +111,12 @@
           <tr class="hover:bg-50 transition-colors">
             <td class="pl-4 py-3">
               <div class="flex align-items-center gap-3">
-                <p-avatar [label]="getInitials(patient.fullName)" shape="circle" size="large"
-                  styleClass="font-bold bg-blue-50 text-blue-700"></p-avatar>
+                <p-avatar
+                  [label]="getInitials(patient.fullName)"
+                  shape="circle"
+                  size="large"
+                  styleClass="font-bold bg-blue-50 text-blue-700"
+                ></p-avatar>
                 <div class="flex flex-column">
                   <span class="text-900 font-bold text-sm">{{ patient.fullName }}</span>
                   <span class="text-500 text-xs font-medium">{{ patient.email || 'No email registered' }}</span>
@@ -69,8 +124,9 @@
               </div>
             </td>
             <td>
-              <span class="text-xs font-bold font-mono px-2 py-1 bg-gray-100 text-700 border-round">{{ patient.id
-                }}</span>
+              <span class="text-xs font-bold font-mono px-2 py-1 bg-gray-100 text-700 border-round">{{
+                patient.id
+              }}</span>
             </td>
             <td class="text-center">
               <span class="text-700 font-medium text-sm">{{ patient.phone | phone }}</span>
@@ -86,13 +142,26 @@
             </td>
             <td class="text-right pr-4">
               <div class="flex justify-content-end gap-1">
-                <button pButton icon="pi pi-eye" class="p-button-text p-button-rounded p-button-secondary"
-                  (click)="viewPatient(patient)" title="View Full Profile"></button>
-                <button pButton icon="pi pi-history" class="p-button-text p-button-rounded p-button-secondary"
-                  title="Visit History"></button>
-                <button pButton icon="pi pi-trash"
+                <button
+                  pButton
+                  icon="pi pi-eye"
+                  class="p-button-text p-button-rounded p-button-secondary"
+                  (click)="viewPatient(patient)"
+                  title="View Full Profile"
+                ></button>
+                <button
+                  pButton
+                  icon="pi pi-history"
+                  class="p-button-text p-button-rounded p-button-secondary"
+                  title="Visit History"
+                ></button>
+                <button
+                  pButton
+                  icon="pi pi-trash"
                   class="p-button-text p-button-rounded p-button-danger opacity-50 hover:opacity-100"
-                  (click)="deletePatient(patient)" title="Archive Record"></button>
+                  (click)="deletePatient(patient)"
+                  title="Archive Record"
+                ></button>
               </div>
             </td>
           </tr>
@@ -104,8 +173,9 @@
               <div class="flex flex-column align-items-center">
                 <i class="pi pi-id-card text-4xl text-300 mb-3"></i>
                 <p class="text-500 font-bold m-0">No patient records synchronized</p>
-                <p class="text-400 text-xs mt-1">Initialize patients via the registration portal or clear active
-                  filters.</p>
+                <p class="text-400 text-xs mt-1">
+                  Initialize patients via the registration portal or clear active filters.
+                </p>
               </div>
             </td>
           </tr>
@@ -115,15 +185,26 @@
   </div>
 
   <!-- Medical Record Detail Dialog -->
-  <p-dialog [(visible)]="displayDialog" [modal]="true" [style]="{ width: '700px' }"
-    [header]="selectedPatient ? 'Patient Dossier' : 'No Record Selected'" (onHide)="closeDialog()"
-    styleClass="professional-dialog patient-dialog" [draggable]="false" [resizable]="false">
+  <p-dialog
+    [(visible)]="displayDialog"
+    [modal]="true"
+    [style]="{ width: '700px' }"
+    [header]="selectedPatient ? 'Patient Dossier' : 'No Record Selected'"
+    (onHide)="closeDialog()"
+    styleClass="professional-dialog patient-dialog"
+    [draggable]="false"
+    [resizable]="false"
+  >
     <div *ngIf="selectedPatient">
       <!-- Header Meta -->
       <div class="flex align-items-center gap-4 mb-6 pb-5 border-bottom-1 surface-border">
-        <p-avatar [label]="getInitials(selectedPatient.fullName)" shape="circle" size="xlarge"
+        <p-avatar
+          [label]="getInitials(selectedPatient.fullName)"
+          shape="circle"
+          size="xlarge"
           styleClass="font-black bg-primary-100 text-primary-700"
-          [style]="{ width: '80px', height: '80px', 'font-size': '2rem' }"></p-avatar>
+          [style]="{ width: '80px', height: '80px', 'font-size': '2rem' }"
+        ></p-avatar>
         <div>
           <h2 class="m-0 text-3xl font-black text-900">{{ selectedPatient.fullName }}</h2>
           <div class="flex align-items-center gap-3 mt-2">
@@ -164,7 +245,8 @@
               <span class="text-sm font-black text-900">{{ selectedPatient.createdAt | date: 'dd MMM yyyy' }}</span>
             </div>
             <div
-              class="flex justify-content-between p-2 surface-50 border-round-lg border-1 border-primary-100 bg-primary-50">
+              class="flex justify-content-between p-2 surface-50 border-round-lg border-1 border-primary-100 bg-primary-50"
+            >
               <span class="text-xs font-bold text-primary-700">Loyalty Status</span>
               <span class="text-sm font-black text-primary-900 line-height-1">Premium Patient</span>
             </div>
@@ -176,21 +258,37 @@
           <div class="p-3 surface-50 border-round-lg border-1 surface-border">
             <div class="flex align-items-start gap-2">
               <i class="pi pi-map-marker mt-1 text-primary"></i>
-              <p class="m-0 text-sm font-medium text-800 line-height-3">{{ selectedPatient.address || 'No residential
-                address verified on record.' }}</p>
+              <p class="m-0 text-sm font-medium text-800 line-height-3">
+                {{
+                  selectedPatient.address ||
+                    'No residential
+                address verified on record.'
+                }}
+              </p>
             </div>
           </div>
         </div>
       </div>
 
       <div class="flex justify-content-between align-items-center mt-6 pt-4 border-top-1 surface-border">
-        <p-button label="Medical History" icon="pi pi-briefcase" [outlined]="true"
-          styleClass="font-bold border-round-lg"></p-button>
+        <p-button
+          label="Medical History"
+          icon="pi pi-briefcase"
+          [outlined]="true"
+          styleClass="font-bold border-round-lg"
+        ></p-button>
         <div class="flex gap-3">
-          <p-button label="Close Dossier" (click)="closeDialog()" [text]="true"
-            styleClass="font-bold text-700"></p-button>
-          <p-button label="Authorize Edit" icon="pi pi-user-edit"
-            styleClass="font-bold border-round-lg shadow-2"></p-button>
+          <p-button
+            label="Close Dossier"
+            (click)="closeDialog()"
+            [text]="true"
+            styleClass="font-bold text-700"
+          ></p-button>
+          <p-button
+            label="Authorize Edit"
+            icon="pi pi-user-edit"
+            styleClass="font-bold border-round-lg shadow-2"
+          ></p-button>
         </div>
       </div>
     </div>

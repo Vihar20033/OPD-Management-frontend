@@ -6,8 +6,7 @@ export const doctorRoutes: Routes = [
     children: [
       {
         path: 'queue',
-        loadComponent: () =>
-          import('./pages/doctor-queue/doctor-queue.component').then(m => m.DoctorQueueComponent),
+        loadComponent: () => import('./pages/doctor-queue/doctor-queue.component').then(m => m.DoctorQueueComponent),
       },
       {
         path: 'appointments',
@@ -21,12 +20,12 @@ export const doctorRoutes: Routes = [
       },
       {
         path: 'consultation/:tokenId',
-        loadComponent: () =>
-          import('./pages/consultation/consultation.component').then(m => m.ConsultationComponent),
+        loadComponent: () => import('./pages/consultation/consultation.component').then(m => m.ConsultationComponent),
       },
       {
         path: 'prescriptions',
-        loadComponent: () => import('./pages/prescription-list/prescription-list.component').then(m => m.PrescriptionListComponent),
+        loadComponent: () =>
+          import('./pages/prescription-list/prescription-list.component').then(m => m.PrescriptionListComponent),
       },
     ],
   },

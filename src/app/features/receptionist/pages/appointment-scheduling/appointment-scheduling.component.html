@@ -16,13 +16,20 @@
             <div class="col-12 md:col-6">
               <div class="field">
                 <label for="patient" class="font-semibold">Select Patient *</label>
-                <p-dropdown id="patient" [options]="(patients$ | async) || []" [(ngModel)]="selectedPatient"
-                  optionLabel="fullName" placeholder="Choose a patient" [filter]="true" filterBy="fullName,phone"
-                  [showClear]="true">
+                <p-dropdown
+                  id="patient"
+                  [options]="(patients$ | async) || []"
+                  [(ngModel)]="selectedPatient"
+                  optionLabel="fullName"
+                  placeholder="Choose a patient"
+                  [filter]="true"
+                  filterBy="fullName,phone"
+                  [showClear]="true"
+                >
                   <ng-template pTemplate="selectedItem" let-patient>
                     @if (patient) {
-                    <div class="font-semibold">{{ patient.fullName }}</div>
-                    <div class="text-sm text-500">{{ patient.phone }}</div>
+                      <div class="font-semibold">{{ patient.fullName }}</div>
+                      <div class="text-sm text-500">{{ patient.phone }}</div>
                     }
                   </ng-template>
                   <ng-template pTemplate="item" let-patient>
@@ -39,12 +46,20 @@
             <div class="col-12 md:col-6">
               <div class="field">
                 <label for="doctor" class="font-semibold">Select Doctor *</label>
-                <p-dropdown id="doctor" [options]="doctors" [(ngModel)]="selectedDoctor" optionLabel="fullName"
-                  placeholder="Choose a doctor" [filter]="true" filterBy="fullName,department" [showClear]="true">
+                <p-dropdown
+                  id="doctor"
+                  [options]="doctors"
+                  [(ngModel)]="selectedDoctor"
+                  optionLabel="fullName"
+                  placeholder="Choose a doctor"
+                  [filter]="true"
+                  filterBy="fullName,department"
+                  [showClear]="true"
+                >
                   <ng-template pTemplate="selectedItem" let-doctor>
                     @if (doctor) {
-                    <div class="font-semibold">{{ doctor.fullName }}</div>
-                    <div class="text-sm text-500">{{ doctor.department }}</div>
+                      <div class="font-semibold">{{ doctor.fullName }}</div>
+                      <div class="text-sm text-500">{{ doctor.department }}</div>
                     }
                   </ng-template>
                   <ng-template pTemplate="item" let-doctor>
@@ -61,8 +76,15 @@
             <div class="col-12 md:col-6">
               <div class="field">
                 <label for="date" class="font-semibold">Appointment Date *</label>
-                <p-calendar id="date" [(ngModel)]="appointmentDate" [minDate]="minDate" [showIcon]="true"
-                  dateFormat="dd/mm/yy" placeholder="Select date" [showButtonBar]="true">
+                <p-calendar
+                  id="date"
+                  [(ngModel)]="appointmentDate"
+                  [minDate]="minDate"
+                  [showIcon]="true"
+                  dateFormat="dd/mm/yy"
+                  placeholder="Select date"
+                  [showButtonBar]="true"
+                >
                 </p-calendar>
               </div>
             </div>
@@ -71,8 +93,13 @@
             <div class="col-12 md:col-6">
               <div class="field">
                 <label for="timeSlot" class="font-semibold">Time Slot *</label>
-                <p-dropdown id="timeSlot" [options]="timeSlots" [(ngModel)]="selectedTimeSlot"
-                  placeholder="Choose time slot" [showClear]="true">
+                <p-dropdown
+                  id="timeSlot"
+                  [options]="timeSlots"
+                  [(ngModel)]="selectedTimeSlot"
+                  placeholder="Choose time slot"
+                  [showClear]="true"
+                >
                 </p-dropdown>
               </div>
             </div>
@@ -81,8 +108,13 @@
             <div class="col-12">
               <div class="field">
                 <label for="reason" class="font-semibold">Reason for Visit *</label>
-                <textarea id="reason" pInputTextarea [(ngModel)]="reason" rows="4"
-                  placeholder="Enter reason for appointment (e.g., Follow-up, Consultation, Check-up)">
+                <textarea
+                  id="reason"
+                  pInputTextarea
+                  [(ngModel)]="reason"
+                  rows="4"
+                  placeholder="Enter reason for appointment (e.g., Follow-up, Consultation, Check-up)"
+                >
                 </textarea>
               </div>
             </div>
@@ -90,10 +122,22 @@
 
           <!-- Action Buttons -->
           <div class="flex gap-2 mt-3">
-            <button pButton label="Book Appointment" icon="pi pi-calendar-plus" class="p-button-success"
-              [loading]="isLoading" (click)="bookAppointment()"></button>
-            <button pButton label="Reset" icon="pi pi-refresh" class="p-button-secondary p-button-outlined"
-              (click)="resetForm()" [disabled]="isLoading"></button>
+            <button
+              pButton
+              label="Book Appointment"
+              icon="pi pi-calendar-plus"
+              class="p-button-success"
+              [loading]="isLoading"
+              (click)="bookAppointment()"
+            ></button>
+            <button
+              pButton
+              label="Reset"
+              icon="pi pi-refresh"
+              class="p-button-secondary p-button-outlined"
+              (click)="resetForm()"
+              [disabled]="isLoading"
+            ></button>
           </div>
         </form>
       </p-card>
@@ -139,13 +183,21 @@
             <div class="text-4xl font-bold text-primary font-mono">{{ appointmentCode }}</div>
           </div>
           <p class="text-600 text-sm mb-3">
-            Patient: <strong>{{ selectedPatient?.fullName }}</strong><br />
-            Doctor: <strong>{{ selectedDoctor?.fullName }}</strong><br />
-            Date: <strong>{{ appointmentDate | date: 'mediumDate' }}</strong><br />
+            Patient: <strong>{{ selectedPatient?.fullName }}</strong
+            ><br />
+            Doctor: <strong>{{ selectedDoctor?.fullName }}</strong
+            ><br />
+            Date: <strong>{{ appointmentDate | date: 'mediumDate' }}</strong
+            ><br />
             Time: <strong>{{ selectedTimeSlot }}</strong>
           </p>
-          <button pButton label="Print Slip" icon="pi pi-print" class="p-button-sm"
-            (click)="printAppointmentSlip()"></button>
+          <button
+            pButton
+            label="Print Slip"
+            icon="pi pi-print"
+            class="p-button-sm"
+            (click)="printAppointmentSlip()"
+          ></button>
         </div>
       </p-card>
     </div>

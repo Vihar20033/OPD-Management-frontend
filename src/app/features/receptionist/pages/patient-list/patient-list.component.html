@@ -2,18 +2,34 @@
   <div class="flex justify-content-between align-items-center mb-4">
     <h2 class="m-0">Patient List</h2>
     <div class="flex gap-2">
-      <button pButton label="Register Patient" icon="pi pi-plus" class="p-button-success"
-        [routerLink]="['/patient/register']"></button>
+      <button
+        pButton
+        label="Register Patient"
+        icon="pi pi-plus"
+        class="p-button-success"
+        [routerLink]="['/patient/register']"
+      ></button>
       <span class="p-input-icon-left">
         <i class="pi pi-search"></i>
-        <input pInputText type="text" (input)="dt.filterGlobal($any($event.target).value, 'contains')"
-          placeholder="Search Keyword" />
+        <input
+          pInputText
+          type="text"
+          (input)="dt.filterGlobal($any($event.target).value, 'contains')"
+          placeholder="Search Keyword"
+        />
       </span>
     </div>
   </div>
 
-  <p-table #dt [value]="patients" [rows]="10" [paginator]="true" [globalFilterFields]="['fullName', 'phone', 'id']"
-    [rowHover]="true" styleClass="p-datatable-sm">
+  <p-table
+    #dt
+    [value]="patients"
+    [rows]="10"
+    [paginator]="true"
+    [globalFilterFields]="['fullName', 'phone', 'id']"
+    [rowHover]="true"
+    styleClass="p-datatable-sm"
+  >
     <ng-template pTemplate="header">
       <tr>
         <th pSortableColumn="id">ID <p-sortIcon field="id"></p-sortIcon></th>
@@ -32,18 +48,38 @@
         <td>{{ patient.age | age }} / <i [class]="patient.gender | genderIcon"></i> {{ patient.gender }}</td>
         <td>{{ patient.phone | phone }}</td>
         <td>
-          <button pButton icon="pi pi-heart" class="p-button-rounded p-button-text p-button-success mr-2"
-            (click)="recordVitals(patient.id)" pTooltip="Record Vitals"></button>
+          <button
+            pButton
+            icon="pi pi-heart"
+            class="p-button-rounded p-button-text p-button-success mr-2"
+            (click)="recordVitals(patient.id)"
+            pTooltip="Record Vitals"
+          ></button>
 
           <ng-container *ngIf="isBillingEnabled(patient.id) | async">
-            <button pButton icon="pi pi-receipt" class="p-button-rounded p-button-text p-button-warning mr-2"
-              (click)="generateBill(patient.id)" pTooltip="Generate Bill"></button>
+            <button
+              pButton
+              icon="pi pi-receipt"
+              class="p-button-rounded p-button-text p-button-warning mr-2"
+              (click)="generateBill(patient.id)"
+              pTooltip="Generate Bill"
+            ></button>
           </ng-container>
 
-          <button pButton icon="pi pi-pencil" class="p-button-rounded p-button-text p-button-info mr-2"
-            (click)="editPatient(patient)" pTooltip="Edit Patient"></button>
-          <button pButton icon="pi pi-trash" class="p-button-rounded p-button-text p-button-danger"
-            (click)="deletePatient(patient)" pTooltip="Delete Patient"></button>
+          <button
+            pButton
+            icon="pi pi-pencil"
+            class="p-button-rounded p-button-text p-button-info mr-2"
+            (click)="editPatient(patient)"
+            pTooltip="Edit Patient"
+          ></button>
+          <button
+            pButton
+            icon="pi pi-trash"
+            class="p-button-rounded p-button-text p-button-danger"
+            (click)="deletePatient(patient)"
+            pTooltip="Delete Patient"
+          ></button>
         </td>
       </tr>
     </ng-template>
@@ -56,13 +92,18 @@
 </div>
 
 <!-- Edit Dialog -->
-<p-dialog [(visible)]="displayEditDialog" [style]="{ width: '450px' }" header="Edit Patient details" [modal]="true"
-  styleClass="p-fluid">
+<p-dialog
+  [(visible)]="displayEditDialog"
+  [style]="{ width: '450px' }"
+  header="Edit Patient details"
+  [modal]="true"
+  styleClass="p-fluid"
+>
   <ng-template pTemplate="content">
     <form [formGroup]="editForm">
       <div class="field">
         <label for="name">Full Name</label>
-        <input type="text" pInputText id="name" formControlName="fullName" required autofocus />
+        <input type="text" pInputText id="name" formControlName="fullName" required />
       </div>
       <div class="field">
         <label for="phone">Phone</label>
@@ -86,10 +127,21 @@
   </ng-template>
 
   <ng-template pTemplate="footer">
-    <button pButton label="Cancel" icon="pi pi-times" class="p-button-text"
-      (click)="displayEditDialog = false"></button>
-    <button pButton label="Save" icon="pi pi-check" class="p-button-text" (click)="savePatient()"
-      [disabled]="editForm.invalid"></button>
+    <button
+      pButton
+      label="Cancel"
+      icon="pi pi-times"
+      class="p-button-text"
+      (click)="displayEditDialog = false"
+    ></button>
+    <button
+      pButton
+      label="Save"
+      icon="pi pi-check"
+      class="p-button-text"
+      (click)="savePatient()"
+      [disabled]="editForm.invalid"
+    ></button>
   </ng-template>
 </p-dialog>
 

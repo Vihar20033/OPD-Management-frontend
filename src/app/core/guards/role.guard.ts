@@ -7,17 +7,15 @@ import { UserRole } from '../models/user.model';
  * Functional Role Guard to restrict access based on user roles.
  */
 export const roleGuard: CanActivateFn = (route, state) => {
+  const authService = inject(AuthService);
+  const router = inject(Router);
 
-    const authService = inject(AuthService);
-    const router = inject(Router);
+  const allowedRoles = route.data['roles'] as UserRole[];
 
-    const allowedRoles = route.data['roles'] as UserRole[];
+  if (authService.isAuthenticated && authService.hasRole(allowedRoles)) {
+    return true;
+  }
 
-    if (authService.isAuthenticated && authService.hasRole(allowedRoles)) {
-        return true;
-    }
-
-    router.navigate(['/unauthorized']);
-    return false;
+  router.navigate(['/unauthorized']);
+  return false;
 };
-

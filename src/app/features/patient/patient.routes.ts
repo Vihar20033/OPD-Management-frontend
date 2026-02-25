@@ -8,13 +8,12 @@ export const patientRoutes: Routes = [
         path: 'register',
         loadComponent: () =>
           import('./pages/patient-registration/patient-registration.component').then(
-            (m => m.PatientRegistrationComponent),
+            m => m.PatientRegistrationComponent,
           ),
       },
       {
         path: 'list',
-        loadComponent: () =>
-          import('./pages/patient-list/patient-list.component').then(m => m.PatientListComponent),
+        loadComponent: () => import('./pages/patient-list/patient-list.component').then(m => m.PatientListComponent),
       },
       { path: '', redirectTo: 'register', pathMatch: 'full' },
     ],

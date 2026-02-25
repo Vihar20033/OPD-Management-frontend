@@ -8,23 +8,18 @@ import { ErrorHandlerService } from '../services/error-handler.service';
  * Normalizes HTTP errors and delegates handling to the ErrorHandlerService.
  */
 export const globalErrorInterceptor: HttpInterceptorFn = (req, next) => {
+  const errorHandler = inject(ErrorHandlerService);
 
-    const errorHandler = inject(ErrorHandlerService);
+  return next(req).pipe(
+    catchError((error: HttpErrorResponse) => {
+      // 1. Normalize the error using the dedicated service
+      const normalizedError = errorHandler.normalizeError(error);
 
-    return next(req).pipe(
-        catchError((error: HttpErrorResponse) => {
+      // 2. Handle the error (notifications, redirects, logging)
+      errorHandler.handleError(normalizedError);
 
-            // 1. Normalize the error using the dedicated service
-            const normalizedError = errorHandler.normalizeError(error);
-
-            // 2. Handle the error (notifications, redirects, logging)
-            errorHandler.handleError(normalizedError);
-
-            // 3. Re-throw the normalized error for downstream subscribers
-            return throwError(() => normalizedError);
-
-        })
-    );
+      // 3. Re-throw the normalized error for downstream subscribers
+      return throwError(() => normalizedError);
+    }),
+  );
 };
-
-

@@ -1,4 +1,13 @@
-import { Component, Input, Output, EventEmitter, OnInit, ChangeDetectionStrategy, OnChanges, SimpleChanges } from '@angular/core';
+import {
+  Component,
+  Input,
+  Output,
+  EventEmitter,
+  OnInit,
+  ChangeDetectionStrategy,
+  OnChanges,
+  SimpleChanges,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterModule } from '@angular/router';
 import { UserRole } from '../../../core/models/user.model';
@@ -24,7 +33,6 @@ interface MenuItem {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SidebarComponent implements OnInit, OnChanges {
-
   @Input() public isCollapsed = false;
   @Input() public isMobile = false;
   @Input() public isMobileOpen = false;
@@ -37,112 +45,112 @@ export class SidebarComponent implements OnInit, OnChanges {
       icon: 'pi pi-th-large',
       route: '/dashboard',
       roles: [UserRole.ADMIN, UserRole.DOCTOR, UserRole.RECEPTIONIST],
-      group: 'Overview'
+      group: 'Overview',
     },
     {
       label: 'Patient Portal',
       icon: 'pi pi-id-card',
       route: '/patient-portal',
       roles: [UserRole.PATIENT],
-      group: 'Patient Services'
+      group: 'Patient Services',
     },
     {
       label: 'Book Appointment',
       icon: 'pi pi-calendar-plus',
       route: '/patient-portal/book',
       roles: [UserRole.PATIENT],
-      group: 'Patient Services'
+      group: 'Patient Services',
     },
     {
       label: 'My Appointments',
       icon: 'pi pi-history',
       route: '/patient-portal/appointments',
       roles: [UserRole.PATIENT],
-      group: 'Patient Services'
+      group: 'Patient Services',
     },
     {
       label: 'Medical Bills',
       icon: 'pi pi-wallet',
       route: '/patient-portal/bills',
       roles: [UserRole.PATIENT],
-      group: 'Patient Services'
+      group: 'Patient Services',
     },
     {
       label: 'My Prescriptions',
       icon: 'pi pi-file-pdf',
       route: '/patient-portal/prescriptions',
       roles: [UserRole.PATIENT],
-      group: 'Patient Services'
+      group: 'Patient Services',
     },
     {
       label: 'Patient Records',
       icon: 'pi pi-users',
       route: '/receptionist/patients',
       roles: [UserRole.RECEPTIONIST],
-      group: 'Operations'
+      group: 'Operations',
     },
     {
       label: 'New Patient',
       icon: 'pi pi-user-plus',
       route: '/patient/register',
       roles: [UserRole.RECEPTIONIST],
-      group: 'Overview'
+      group: 'Overview',
     },
     {
       label: 'OPD Check-in',
       icon: 'pi pi-check-circle',
       route: '/receptionist/checkin',
       roles: [UserRole.RECEPTIONIST],
-      group: 'Overview'
+      group: 'Overview',
     },
     {
       label: 'Patient Management',
       icon: 'pi pi-user-edit',
       route: '/patient',
       roles: [UserRole.ADMIN],
-      group: 'Admin'
+      group: 'Admin',
     },
     {
       label: 'OPD Queue',
       icon: 'pi pi-list',
       route: '/doctor/queue',
       roles: [UserRole.DOCTOR],
-      group: 'Clinical'
+      group: 'Clinical',
     },
     {
       label: 'Admin Insights',
       icon: 'pi pi-chart-line',
       route: '/admin/dashboard',
       roles: [UserRole.ADMIN],
-      group: 'Admin'
+      group: 'Admin',
     },
     {
       label: 'Vitals Station',
       icon: 'pi pi-heart',
       route: '/receptionist/vitals',
       roles: [UserRole.RECEPTIONIST, UserRole.DOCTOR],
-      group: 'Clinical'
+      group: 'Clinical',
     },
     {
       label: 'Billing & Invoices',
       icon: 'pi pi-receipt',
       route: '/receptionist/billing',
       roles: [UserRole.RECEPTIONIST, UserRole.ADMIN],
-      group: 'Operations'
+      group: 'Operations',
     },
     {
       label: 'E-Prescriptions',
       icon: 'pi pi-file-edit',
       route: '/receptionist/prescriptions',
       roles: [UserRole.RECEPTIONIST, UserRole.DOCTOR],
-      group: 'Clinical'
+      group: 'Clinical',
     },
     {
       label: 'System Users',
       icon: 'pi pi-shield',
       route: '/admin/users',
       roles: [UserRole.ADMIN],
-      group: 'Admin'
+      group: 'Admin',
     },
   ];
 
@@ -159,7 +167,7 @@ export class SidebarComponent implements OnInit, OnChanges {
   constructor(
     private readonly authService: AuthService,
     private readonly router: Router,
-  ) { }
+  ) {}
 
   public ngOnInit(): void {
     this.filterMenu();

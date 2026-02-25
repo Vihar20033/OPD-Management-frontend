@@ -56,14 +56,18 @@
         <ng-template pTemplate="header">
           <tr>
             <th class="bg-white border-bottom-2 text-700 uppercase text-xs font-black tracking-widest pl-4">Account</th>
-            <th class="bg-white border-bottom-2 text-700 uppercase text-xs font-black tracking-widest">Email Address
+            <th class="bg-white border-bottom-2 text-700 uppercase text-xs font-black tracking-widest">
+              Email Address
             </th>
             <th class="bg-white border-bottom-2 text-700 uppercase text-xs font-black tracking-widest text-center">
-              System Role</th>
+              System Role
+            </th>
             <th class="bg-white border-bottom-2 text-700 uppercase text-xs font-black tracking-widest text-center">
-              Status</th>
+              Status
+            </th>
             <th class="bg-white border-bottom-2 text-700 uppercase text-xs font-black tracking-widest text-right pr-4">
-              Actions</th>
+              Actions
+            </th>
           </tr>
         </ng-template>
 
@@ -167,6 +171,15 @@
             </div>
           </div>
         </div>
+
+        @if (userForm.get('role')?.value === 'DOCTOR') {
+        <div class="field">
+          <label class="block text-700 font-bold text-xs uppercase mb-2 tracking-widest">Medical Department</label>
+          <p-dropdown [options]="departmentOptions" formControlName="department" optionLabel="label" optionValue="value"
+            placeholder="Select Department" styleClass="w-full h-3rem professional-input" appendTo="body"
+            [showClear]="true"></p-dropdown>
+        </div>
+        }
 
         <div class="field bg-50 p-3 border-round-lg border-1 surface-border">
           <label class="block text-700 font-bold text-xs uppercase mb-2 tracking-widest">Credentials</label>

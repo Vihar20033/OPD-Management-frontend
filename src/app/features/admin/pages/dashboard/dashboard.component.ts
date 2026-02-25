@@ -13,7 +13,6 @@ import { AnalyticsService, StatCard, ChartData } from '../../../../core/services
 import { UserService } from '../../services/user.service';
 import { ActivityService } from '../../../../core/services/activity.service';
 
-
 interface DashboardData {
   stats: StatCard[];
   activities: any[];
@@ -25,7 +24,7 @@ interface DashboardData {
 @Component({
   selector: 'app-admin-dashboard',
   standalone: true,
-  imports: [CommonModule, RouterLink, CardModule, ChartModule, TableModule, ButtonModule, MenuModule, TagModule,],
+  imports: [CommonModule, RouterLink, CardModule, ChartModule, TableModule, ButtonModule, MenuModule, TagModule],
   templateUrl: './dashboard.component.html',
   styleUrls: ['./dashboard.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -16,7 +16,16 @@ import { User } from '../../../core/models/user.model';
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [CommonModule, RouterModule, ButtonModule, AvatarModule, MenuModule, BadgeModule, OverlayPanelModule, InputTextModule],
+  imports: [
+    CommonModule,
+    RouterModule,
+    ButtonModule,
+    AvatarModule,
+    MenuModule,
+    BadgeModule,
+    OverlayPanelModule,
+    InputTextModule,
+  ],
   templateUrl: './header.component.html',
   styleUrls: ['./header.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,

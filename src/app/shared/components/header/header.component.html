@@ -1,20 +1,35 @@
 <header
-  class="app-header px-4 flex justify-content-between align-items-center bg-white border-bottom-1 surface-border sticky top-0 z-50">
+  class="app-header px-4 flex justify-content-between align-items-center bg-white border-bottom-1 surface-border sticky top-0 z-50"
+>
   <div class="flex align-items-center gap-4 flex-1">
     <!-- Sidebar Toggle -->
-    <button pButton type="button" icon="pi pi-bars"
-      class="p-button-text p-button-rounded p-button-secondary h-3rem w-3rem" (click)="onToggleSidebar()"></button>
+    <button
+      pButton
+      type="button"
+      icon="pi pi-bars"
+      class="p-button-text p-button-rounded p-button-secondary h-3rem w-3rem"
+      (click)="onToggleSidebar()"
+    ></button>
   </div>
 
   <div class="flex align-items-center gap-3">
     <!-- Notifications -->
-    <button pButton pRipple type="button" icon="pi pi-bell"
-      class="p-button-rounded p-button-text p-button-secondary relative h-3rem w-3rem" (click)="op.toggle($event)">
+    <button
+      pButton
+      pRipple
+      type="button"
+      icon="pi pi-bell"
+      class="p-button-rounded p-button-text p-button-secondary relative h-3rem w-3rem"
+      (click)="op.toggle($event)"
+    >
       @if (unreadCount$ | async; as count) {
-      @if (count > 0) {
-      <p-badge [value]="count.toString()" severity="danger"
-        styleClass="absolute top-0 right-0 shadow-2 border-2 border-white"></p-badge>
-      }
+        @if (count > 0) {
+          <p-badge
+            [value]="count.toString()"
+            severity="danger"
+            styleClass="absolute top-0 right-0 shadow-2 border-2 border-white"
+          ></p-badge>
+        }
       }
     </button>
 
@@ -22,46 +37,54 @@
       <ng-template pTemplate>
         <div class="flex flex-column h-full">
           <div
-            class="flex align-items-center justify-content-between p-4 border-bottom-1 surface-border bg-50 border-round-top-2xl">
+            class="flex align-items-center justify-content-between p-4 border-bottom-1 surface-border bg-50 border-round-top-2xl"
+          >
             <div class="flex flex-column">
               <span class="font-black text-xl text-900 tracking-tight">Intelligence Hub</span>
               <span class="text-xs font-bold text-500 uppercase tracking-widest">System Broadcasts</span>
             </div>
-            <button pButton label="Clear Archive" class="p-button-text p-button-sm font-black text-primary p-0"
-              (click)="clearAllNotifications()"></button>
+            <button
+              pButton
+              label="Clear Archive"
+              class="p-button-text p-button-sm font-black text-primary p-0"
+              (click)="clearAllNotifications()"
+            ></button>
           </div>
 
           <div class="overflow-y-auto custom-scrollbar" style="max-height: 400px">
             @if (notifications$ | async; as list) {
-            <ul class="list-none p-0 m-0">
-              @for (notification of list; track notification.id) {
-              <li
-                class="p-4 hover:bg-50 transition-colors cursor-pointer border-bottom-1 surface-border flex align-items-start gap-3">
-                <div class="flex align-items-center justify-content-center border-round-xl p-3 flex-shrink-0 shadow-sm"
-                  [class]="notification.read ? 'bg-200 text-500' : 'bg-primary-100 text-primary-700'">
-                  <i [class]="'pi ' + notification.icon + ' text-xl'"></i>
-                </div>
-                <div class="flex-1">
-                  <div class="font-black text-900 mb-1 leading-tight" [class.opacity-60]="notification.read">
-                    {{ notification.title }}
-                  </div>
-                  <div class="text-600 text-sm leading-relaxed mb-2" [class.opacity-60]="notification.read">
-                    {{ notification.message }}
-                  </div>
-                  <div class="text-xs text-500 flex align-items-center gap-1 font-bold">
-                    <i class="pi pi-clock text-xs"></i>
-                    <span>{{ notification.timestamp | date: 'shortTime' }}</span>
-                  </div>
-                </div>
-              </li>
-              } @empty {
-              <li class="p-6 text-center">
-                <i class="pi pi-shield text-5xl mb-3 block text-200"></i>
-                <p class="text-500 font-bold m-0">No security alerts detected</p>
-                <p class="text-400 text-xs mt-1 lowercase">Your medical workspace is fully operational</p>
-              </li>
-              }
-            </ul>
+              <ul class="list-none p-0 m-0">
+                @for (notification of list; track notification.id) {
+                  <li
+                    class="p-4 hover:bg-50 transition-colors cursor-pointer border-bottom-1 surface-border flex align-items-start gap-3"
+                  >
+                    <div
+                      class="flex align-items-center justify-content-center border-round-xl p-3 flex-shrink-0 shadow-sm"
+                      [class]="notification.read ? 'bg-200 text-500' : 'bg-primary-100 text-primary-700'"
+                    >
+                      <i [class]="'pi ' + notification.icon + ' text-xl'"></i>
+                    </div>
+                    <div class="flex-1">
+                      <div class="font-black text-900 mb-1 leading-tight" [class.opacity-60]="notification.read">
+                        {{ notification.title }}
+                      </div>
+                      <div class="text-600 text-sm leading-relaxed mb-2" [class.opacity-60]="notification.read">
+                        {{ notification.message }}
+                      </div>
+                      <div class="text-xs text-500 flex align-items-center gap-1 font-bold">
+                        <i class="pi pi-clock text-xs"></i>
+                        <span>{{ notification.timestamp | date: 'shortTime' }}</span>
+                      </div>
+                    </div>
+                  </li>
+                } @empty {
+                  <li class="p-6 text-center">
+                    <i class="pi pi-shield text-5xl mb-3 block text-200"></i>
+                    <p class="text-500 font-bold m-0">No security alerts detected</p>
+                    <p class="text-400 text-xs mt-1 lowercase">Your medical workspace is fully operational</p>
+                  </li>
+                }
+              </ul>
             }
           </div>
         </div>
@@ -70,20 +93,32 @@
 
     <!-- User Profile Dropdown -->
     @if (currentUser$ | async; as user) {
-    <div
-      class="user-profile flex align-items-center gap-3 cursor-pointer p-ripple hover:bg-50 border-round-2xl px-3 py-2 transition-all"
-      pRipple (click)="menu.toggle($event)">
-      <p-avatar [image]="user.avatar" [icon]="!user.avatar ? 'pi pi-user' : undefined"
-        styleClass="shadow-sm border-2 border-primary-50" shape="circle" size="large"></p-avatar>
-      <div class="hidden lg:flex flex-column">
-        <div class="text-sm font-black text-900 leading-tight">{{ user.fullName }}</div>
-        <div class="text-xs font-bold text-500 uppercase tracking-widest">{{ user.role }}</div>
+      <div
+        class="user-profile flex align-items-center gap-3 cursor-pointer p-ripple hover:bg-50 border-round-2xl px-3 py-2 transition-all"
+        pRipple
+        (click)="menu.toggle($event)"
+      >
+        <p-avatar
+          [image]="user.avatar"
+          [icon]="!user.avatar ? 'pi pi-user' : undefined"
+          styleClass="shadow-sm border-2 border-primary-50"
+          shape="circle"
+          size="large"
+        ></p-avatar>
+        <div class="hidden lg:flex flex-column">
+          <div class="text-sm font-black text-900 leading-tight">{{ user.fullName }}</div>
+          <div class="text-xs font-bold text-500 uppercase tracking-widest">{{ user.role }}</div>
+        </div>
+        <i class="pi pi-chevron-down text-500 text-xs hidden lg:block ml-1"></i>
       </div>
-      <i class="pi pi-chevron-down text-500 text-xs hidden lg:block ml-1"></i>
-    </div>
     }
 
-    <p-menu #menu [model]="userMenuItems" [popup]="true"
-      styleClass="professional-profile-menu w-16rem border-round-2xl shadow-8" appendTo="body"></p-menu>
+    <p-menu
+      #menu
+      [model]="userMenuItems"
+      [popup]="true"
+      styleClass="professional-profile-menu w-16rem border-round-2xl shadow-8"
+      appendTo="body"
+    ></p-menu>
   </div>
 </header>

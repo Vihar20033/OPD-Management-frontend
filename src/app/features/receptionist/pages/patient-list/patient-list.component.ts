@@ -1,5 +1,7 @@
 import { Component, OnInit } from '@angular/core';
-import { Observable } from 'rxjs';
+import { Observable, take } from 'rxjs';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { inject, DestroyRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { RouterModule } from '@angular/router';
@@ -34,7 +36,7 @@ import { GenderIconPipe } from '../../../../shared/pipes/gender-icon.pipe';
     RouterModule,
     AgePipe,
     PhonePipe,
-    GenderIconPipe
+    GenderIconPipe,
   ],
   providers: [ConfirmationService, MessageService],
   templateUrl: './patient-list.component.html',
@@ -45,6 +47,7 @@ export class PatientListComponent implements OnInit {
   selectedPatient: Patient | null = null;
   displayEditDialog: boolean = false;
   editForm: FormGroup;
+  private destroyRef = inject(DestroyRef);
 
   constructor(
     private patientService: PatientService,
@@ -68,7 +71,7 @@ export class PatientListComponent implements OnInit {
   }
 
   loadPatients() {
-    this.patientService.patients$.subscribe((data: any) => {
+    this.patientService.patients$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((data: any) => {
       this.patients = data;
     });
   }
@@ -84,15 +87,18 @@ export class PatientListComponent implements OnInit {
 
     const updatedData = { ...this.selectedPatient, ...this.editForm.value };
 
-    this.patientService.updatePatient(updatedData).subscribe({
-      next: () => {
-        this.displayEditDialog = false;
-        this.selectedPatient = null;
-      },
-      error: () => {
-        // Error handled in service
-      },
-    });
+    this.patientService
+      .updatePatient(updatedData)
+      .pipe(take(1))
+      .subscribe({
+        next: () => {
+          this.displayEditDialog = false;
+          this.selectedPatient = null;
+        },
+        error: () => {
+          // Error handled in service
+        },
+      });
   }
 
   deletePatient(patient: Patient) {
@@ -101,7 +107,7 @@ export class PatientListComponent implements OnInit {
       header: 'Confirm Delete',
       icon: 'pi pi-exclamation-triangle',
       accept: () => {
-        this.patientService.deletePatient(patient.id).subscribe();
+        this.patientService.deletePatient(patient.id).pipe(take(1)).subscribe();
       },
     });
   }

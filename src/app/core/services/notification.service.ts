@@ -23,12 +23,12 @@ export class NotificationService {
   public readonly notifications$ = this.notificationsSubject.asObservable();
 
   public readonly unreadCount$ = this.notifications$.pipe(
-    map(notifications => notifications.filter(n => !n.read).length)
+    map(notifications => notifications.filter(n => !n.read).length),
   );
 
   constructor(
     private readonly messageService: MessageService,
-    private readonly dataSync: DataSyncService
+    private readonly dataSync: DataSyncService,
   ) {
     // Load existing notifications from storage
     const saved = this.dataSync.getItem<Notification[]>(this.STORAGE_KEY, []);
@@ -66,7 +66,12 @@ export class NotificationService {
     });
   }
 
-  private addNotification(title: string, message: string, type: 'success' | 'info' | 'warn' | 'error', icon: string): void {
+  private addNotification(
+    title: string,
+    message: string,
+    type: 'success' | 'info' | 'warn' | 'error',
+    icon: string,
+  ): void {
     const newNotification: Notification = {
       id: crypto.randomUUID(),
       title,
@@ -83,9 +88,7 @@ export class NotificationService {
   }
 
   public markAsRead(id: string): void {
-    const updated = this.notificationsSubject.value.map(n =>
-      n.id === id ? { ...n, read: true } : n
-    );
+    const updated = this.notificationsSubject.value.map(n => (n.id === id ? { ...n, read: true } : n));
     this.notificationsSubject.next(updated);
     this.saveToStorage(updated);
   }

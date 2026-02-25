@@ -12,5 +12,5 @@ import { Router } from '@angular/router';
   styleUrl: './unauthorized.component.scss',
 })
 export class UnauthorizedComponent {
-  constructor(public router: Router) { }
+  constructor(public router: Router) {}
 }

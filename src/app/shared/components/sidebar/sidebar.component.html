@@ -1,27 +1,34 @@
-<aside class="app-sidebar shadow-2 transition-all duration-300" [class.collapsed]="isCollapsed"
-  [class.mobile-open]="isMobile && isMobileOpen">
-
+<aside
+  class="app-sidebar shadow-2 transition-all duration-300"
+  [class.collapsed]="isCollapsed"
+  [class.mobile-open]="isMobile && isMobileOpen"
+>
   <!-- Branding Section -->
-  <div class="sidebar-header flex align-items-center p-4" [class.justify-content-center]="!isMobile"
-    [class.justify-content-between]="isMobile">
+  <div
+    class="sidebar-header flex align-items-center p-4"
+    [class.justify-content-center]="!isMobile"
+    [class.justify-content-between]="isMobile"
+  >
     <div class="logo-container flex align-items-center gap-3">
-      <div class="w-2rem h-2rem border-round-lg flex align-items-center justify-content-center"
-        style="background: linear-gradient(135deg, #0891b2, #06b6d4); box-shadow: 0 4px 12px rgba(8,145,178,0.5);">
+      <div
+        class="w-2rem h-2rem border-round-lg flex align-items-center justify-content-center"
+        style="background: linear-gradient(135deg, #0891b2, #06b6d4); box-shadow: 0 4px 12px rgba(8, 145, 178, 0.5)"
+      >
         <i class="pi pi-plus-circle text-white text-lg"></i>
       </div>
       @if (!isCollapsed || isMobile) {
-      <div class="flex flex-column">
-        <span class="logo-text font-black text-xl tracking-tighter leading-tight" style="color:#ffffff;">
-          BMC <span style="color:#67e8f9;">Hospital</span>
-        </span>
-      </div>
+        <div class="flex flex-column">
+          <span class="logo-text font-black text-xl tracking-tighter leading-tight" style="color: #ffffff">
+            BMC <span style="color: #67e8f9">Hospital</span>
+          </span>
+        </div>
       }
     </div>
     <!-- Mobile close button -->
     @if (isMobile) {
-    <button class="mobile-close-btn" (click)="closeSidebar.emit()">
-      <i class="pi pi-times"></i>
-    </button>
+      <button class="mobile-close-btn" (click)="closeSidebar.emit()">
+        <i class="pi pi-times"></i>
+      </button>
     }
   </div>
 
@@ -29,31 +36,34 @@
   <div class="sidebar-menu flex-grow-1 overflow-y-auto pt-4 px-3 custom-scrollbar">
     <div class="menu-sections flex flex-column gap-4">
       @for (group of groups; track group) {
-      @if (getItemsByGroup(group).length > 0) {
-      <div class="menu-group">
-        @if (!isCollapsed || isMobile) {
-        <div class="group-label text-xs font-black text-400 uppercase tracking-widest px-3 mb-2">
-          {{ group }}
-        </div>
-        }
-        <div class="group-items flex flex-column gap-1">
-          @for (item of getItemsByGroup(group); track item.route) {
-          <div [routerLink]="item.route" routerLinkActive="active"
-            class="menu-item p-3 border-round-xl transition-all p-ripple flex align-items-center" pRipple
-            [pTooltip]="isCollapsed && !isMobile ? item.label : ''" tooltipPosition="right"
-            (click)="isMobile && closeSidebar.emit()">
-            <i [class]="item.icon + ' text-xl'"></i>
+        @if (getItemsByGroup(group).length > 0) {
+          <div class="menu-group">
             @if (!isCollapsed || isMobile) {
-            <span class="label font-bold ml-3 text-sm">{{ item.label }}</span>
+              <div class="group-label text-xs font-black text-400 uppercase tracking-widest px-3 mb-2">
+                {{ group }}
+              </div>
             }
+            <div class="group-items flex flex-column gap-1">
+              @for (item of getItemsByGroup(group); track item.route) {
+                <div
+                  [routerLink]="item.route"
+                  routerLinkActive="active"
+                  class="menu-item p-3 border-round-xl transition-all p-ripple flex align-items-center"
+                  pRipple
+                  [pTooltip]="isCollapsed && !isMobile ? item.label : ''"
+                  tooltipPosition="right"
+                  (click)="isMobile && closeSidebar.emit()"
+                >
+                  <i [class]="item.icon + ' text-xl'"></i>
+                  @if (!isCollapsed || isMobile) {
+                    <span class="label font-bold ml-3 text-sm">{{ item.label }}</span>
+                  }
+                </div>
+              }
+            </div>
           </div>
-          }
-        </div>
-      </div>
-      }
+        }
       }
     </div>
   </div>
-
-
 </aside>
