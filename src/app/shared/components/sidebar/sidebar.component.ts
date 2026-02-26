@@ -40,13 +40,121 @@ export class SidebarComponent implements OnInit, OnChanges {
   @Output() public closeSidebar = new EventEmitter<void>();
 
   private readonly menuItems: MenuItem[] = [
+
+    // ─── SHARED ────────────────────────────────────────────────────────
     {
-      label: 'Main Dashboard',
+      label: 'Dashboard',
       icon: 'pi pi-th-large',
       route: '/dashboard',
       roles: [UserRole.ADMIN, UserRole.DOCTOR, UserRole.RECEPTIONIST],
       group: 'Overview',
     },
+
+    // ─── DOCTOR ────────────────────────────────────────────────────────
+    {
+      label: 'OPD Queue',
+      icon: 'pi pi-list',
+      route: '/doctor/queue',
+      roles: [UserRole.DOCTOR],
+      group: 'Clinical',
+    },
+    {
+      label: 'My Appointments',
+      icon: 'pi pi-calendar',
+      route: '/doctor/appointments',
+      roles: [UserRole.DOCTOR],
+      group: 'Clinical',
+    },
+    {
+      label: 'E-Prescriptions',
+      icon: 'pi pi-file-edit',
+      route: '/doctor/prescriptions',
+      roles: [UserRole.DOCTOR],
+      group: 'Clinical',
+    },
+
+    // ─── RECEPTIONIST ─────────────────────────────────────────────────
+    {
+      label: 'New Patient',
+      icon: 'pi pi-user-plus',
+      route: '/patient/register',
+      roles: [UserRole.RECEPTIONIST],
+      group: 'Overview',
+    },
+    {
+      label: 'OPD Check-in',
+      icon: 'pi pi-check-circle',
+      route: '/receptionist/checkin',
+      roles: [UserRole.RECEPTIONIST],
+      group: 'Overview',
+    },
+    {
+      label: 'Patient Records',
+      icon: 'pi pi-users',
+      route: '/receptionist/patients',
+      roles: [UserRole.RECEPTIONIST],
+      group: 'Operations',
+    },
+    {
+      label: 'Appointments',
+      icon: 'pi pi-calendar-plus',
+      route: '/receptionist/appointments',
+      roles: [UserRole.RECEPTIONIST],
+      group: 'Operations',
+    },
+    {
+      label: 'Vitals Station',
+      icon: 'pi pi-heart',
+      route: '/receptionist/vitals',
+      roles: [UserRole.RECEPTIONIST],
+      group: 'Clinical',
+    },
+    {
+      label: 'Billing & Invoices',
+      icon: 'pi pi-receipt',
+      route: '/receptionist/billing',
+      roles: [UserRole.RECEPTIONIST],
+      group: 'Operations',
+    },
+    {
+      label: 'E-Prescriptions',
+      icon: 'pi pi-file-edit',
+      route: '/receptionist/prescriptions',
+      roles: [UserRole.RECEPTIONIST],
+      group: 'Clinical',
+    },
+
+    // ─── ADMIN ────────────────────────────────────────────────────────
+    {
+      label: 'Admin Insights',
+      icon: 'pi pi-chart-line',
+      route: '/admin/dashboard',
+      roles: [UserRole.ADMIN],
+      group: 'Admin',
+    },
+    {
+      label: 'Patient Management',
+      icon: 'pi pi-user-edit',
+      route: '/admin/patients',
+      roles: [UserRole.ADMIN],
+      group: 'Admin',
+    },
+    {
+      label: 'System Users',
+      icon: 'pi pi-shield',
+      route: '/admin/users',
+      roles: [UserRole.ADMIN],
+      group: 'Admin',
+    },
+    {
+      label: 'Billing & Invoices',
+      icon: 'pi pi-receipt',
+      route: '/receptionist/billing',
+      roles: [UserRole.ADMIN],
+      group: 'Operations',
+    },
+
+    // ─── PATIENT PORTAL ───────────────────────────────────────────────
     {
       label: 'Patient Portal',
       icon: 'pi pi-id-card',
@@ -82,76 +190,6 @@ export class SidebarComponent implements OnInit, OnChanges {
       roles: [UserRole.PATIENT],
       group: 'Patient Services',
     },
-    {
-      label: 'Patient Records',
-      icon: 'pi pi-users',
-      route: '/receptionist/patients',
-      roles: [UserRole.RECEPTIONIST],
-      group: 'Operations',
-    },
-    {
-      label: 'New Patient',
-      icon: 'pi pi-user-plus',
-      route: '/patient/register',
-      roles: [UserRole.RECEPTIONIST],
-      group: 'Overview',
-    },
-    {
-      label: 'OPD Check-in',
-      icon: 'pi pi-check-circle',
-      route: '/receptionist/checkin',
-      roles: [UserRole.RECEPTIONIST],
-      group: 'Overview',
-    },
-    {
-      label: 'Patient Management',
-      icon: 'pi pi-user-edit',
-      route: '/patient',
-      roles: [UserRole.ADMIN],
-      group: 'Admin',
-    },
-    {
-      label: 'OPD Queue',
-      icon: 'pi pi-list',
-      route: '/doctor/queue',
-      roles: [UserRole.DOCTOR],
-      group: 'Clinical',
-    },
-    {
-      label: 'Admin Insights',
-      icon: 'pi pi-chart-line',
-      route: '/admin/dashboard',
-      roles: [UserRole.ADMIN],
-      group: 'Admin',
-    },
-    {
-      label: 'Vitals Station',
-      icon: 'pi pi-heart',
-      route: '/receptionist/vitals',
-      roles: [UserRole.RECEPTIONIST, UserRole.DOCTOR],
-      group: 'Clinical',
-    },
-    {
-      label: 'Billing & Invoices',
-      icon: 'pi pi-receipt',
-      route: '/receptionist/billing',
-      roles: [UserRole.RECEPTIONIST, UserRole.ADMIN],
-      group: 'Operations',
-    },
-    {
-      label: 'E-Prescriptions',
-      icon: 'pi pi-file-edit',
-      route: '/receptionist/prescriptions',
-      roles: [UserRole.RECEPTIONIST, UserRole.DOCTOR],
-      group: 'Clinical',
-    },
-    {
-      label: 'System Users',
-      icon: 'pi pi-shield',
-      route: '/admin/users',
-      roles: [UserRole.ADMIN],
-      group: 'Admin',
-    },
   ];
 
   public get groups() {
@@ -167,7 +205,7 @@ export class SidebarComponent implements OnInit, OnChanges {
   constructor(
     private readonly authService: AuthService,
     private readonly router: Router,
-  ) {}
+  ) { }
 
   public ngOnInit(): void {
     this.filterMenu();

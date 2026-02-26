@@ -20,7 +20,7 @@ export class ErrorHandlerService {
     private readonly authService: AuthService,
     private readonly router: Router,
     private readonly logger: LoggerService,
-  ) {}
+  ) { }
 
   public normalizeError(error: HttpErrorResponse): AppError {
     let code = ErrorCode.UNKNOWN_ERROR;
@@ -139,11 +139,13 @@ export class ErrorHandlerService {
 
   private handleUnauthorized(): void {
     this.authService.logout();
-    this.router.navigate(['/login']);
+    this.router.navigate(['/auth/login']);
   }
 
   private handleForbidden(): void {
-    this.router.navigate(['/unauthorized']);
+    // Redirect to dashboard — no dedicated unauthorized page exists.
+    // The role guard will handle further access control from there.
+    this.router.navigate(['/dashboard']);
   }
 
   private shouldSuppressNotification(message: string): boolean {

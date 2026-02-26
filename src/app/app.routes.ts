@@ -3,7 +3,6 @@ import { authGuard } from './core/guards/auth.guard';
 import { roleGuard } from './core/guards/role.guard';
 import { UserRole } from './core/models/user.model';
 import { LayoutComponent } from './shared/components/layout/layout.component';
-import { UnauthorizedComponent } from './shared/components/unauthorized/unauthorized.component';
 
 export const routes: Routes = [
   {
@@ -30,7 +29,7 @@ export const routes: Routes = [
       {
         path: 'patient',
         canActivate: [roleGuard],
-        data: { roles: [UserRole.RECEPTIONIST] },
+        data: { roles: [UserRole.RECEPTIONIST, UserRole.ADMIN] },
         loadChildren: () => import('./features/patient/patient.routes').then(m => m.patientRoutes),
       },
 
@@ -51,7 +50,7 @@ export const routes: Routes = [
       {
         path: 'receptionist',
         canActivate: [roleGuard],
-        data: { roles: [UserRole.RECEPTIONIST] },
+        data: { roles: [UserRole.RECEPTIONIST, UserRole.DOCTOR, UserRole.ADMIN] },
         loadChildren: () => import('./features/receptionist/receptionist.routes').then(m => m.receptionistRoutes),
       },
 
@@ -69,10 +68,6 @@ export const routes: Routes = [
     ],
   },
 
-  {
-    path: 'unauthorized',
-    component: UnauthorizedComponent,
-  },
 
   {
     path: '**',

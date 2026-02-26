@@ -15,7 +15,6 @@ export const ROUTES = {
   RECEPTIONIST: 'receptionist',
   PATIENT_PORTAL: 'patient-portal',
   PROFILE: 'profile',
-  UNAUTHORIZED: 'unauthorized',
 
   AUTH_LOGIN: 'login',
 
@@ -47,7 +46,6 @@ export const ROUTES = {
 export enum AppRoutes {
   LOGIN = '/auth/login',
   DASHBOARD = '/dashboard',
-  UNAUTHORIZED = '/unauthorized',
 
   // Admin
   ADMIN_DASHBOARD = '/admin/dashboard',
