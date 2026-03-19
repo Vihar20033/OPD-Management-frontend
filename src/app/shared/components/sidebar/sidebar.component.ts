@@ -96,13 +96,6 @@ export class SidebarComponent implements OnInit, OnChanges {
       group: 'Operations',
     },
     {
-      label: 'Appointments',
-      icon: 'pi pi-calendar-plus',
-      route: '/receptionist/appointments',
-      roles: [UserRole.RECEPTIONIST],
-      group: 'Operations',
-    },
-    {
       label: 'Vitals Station',
       icon: 'pi pi-heart',
       route: '/receptionist/vitals',

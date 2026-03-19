@@ -28,15 +28,6 @@ export const receptionistRoutes: Routes = [
     data: { roles: [UserRole.RECEPTIONIST] },
   },
   {
-    path: 'appointments',
-    loadComponent: () =>
-      import('./pages/appointment-scheduling/appointment-scheduling.component').then(
-        m => m.AppointmentSchedulingComponent,
-      ),
-    canActivate: [authGuard, roleGuard],
-    data: { roles: [UserRole.RECEPTIONIST] },
-  },
-  {
     path: 'vitals',
     loadComponent: () =>
       import('../nursing/pages/vitals-entry/vitals-entry.component').then(m => m.VitalsEntryComponent),

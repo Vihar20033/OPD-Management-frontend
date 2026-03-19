@@ -59,59 +59,63 @@
   </div>
   }
 
-  <!-- Recent Appointments -->
-  <div class="grid mt-4">
-    <div class="col-12">
-      <p-card header="Recent Appointments" styleClass="border-round-xl border-1 border-200 h-full">
-        <p-table [value]="(recentAppointments$ | async) || []" [rows]="10" [paginator]="true"
-          styleClass="p-datatable-sm" [rowHover]="true" [rowsPerPageOptions]="[5, 10, 20]">
-          <ng-template pTemplate="header">
-            <tr>
-              <th>Code</th>
-              <th>Patient</th>
-              <th>Doctor</th>
-              <th>Date</th>
-              <th>Slot</th>
-              <th>Status</th>
-            </tr>
-          </ng-template>
-          <ng-template pTemplate="body" let-apt>
-            <tr>
-              <td>
-                <span class="font-mono font-bold text-primary">{{ apt.id }}</span>
-              </td>
-              <td>{{ apt.patientName }}</td>
-              <td>{{ apt.doctorName }}</td>
-              <td>{{ apt.appointmentDate | date: 'mediumDate' }}</td>
-              <td>{{ apt.timeSlot }}</td>
-              <td>
-                <p-tag [value]="apt.status" [severity]="
-                      apt.status === 'SCHEDULED'
-                        ? 'info'
-                        : apt.status === 'CHECKED_IN'
-                          ? 'warning'
-                          : apt.status === 'COMPLETED'
-                            ? 'success'
-                            : apt.status === 'CANCELLED'
-                              ? 'danger'
-                              : 'secondary'
-                    ">
-                </p-tag>
-              </td>
-            </tr>
-          </ng-template>
-          <ng-template pTemplate="emptymessage">
-            <tr>
-              <td colspan="6" class="text-center p-4">
-                <i class="pi pi-calendar text-4xl text-400 mb-3 block"></i>
-                <p class="text-500">No appointments scheduled recently.</p>
-              </td>
-            </tr>
-          </ng-template>
-        </p-table>
-      </p-card>
-    </div>
-  </div>
+  <!-- Recent Appointments (Hidden for Receptionists) -->
+  @if (currentUser$ | async; as user) {
+    @if (user.role !== 'RECEPTIONIST') {
+      <div class="grid mt-4">
+        <div class="col-12">
+          <p-card header="Recent Appointments" styleClass="border-round-xl border-1 border-200 h-full">
+            <p-table [value]="(recentAppointments$ | async) || []" [rows]="10" [paginator]="true"
+              styleClass="p-datatable-sm" [rowHover]="true" [rowsPerPageOptions]="[5, 10, 20]">
+              <ng-template pTemplate="header">
+                <tr>
+                  <th>Code</th>
+                  <th>Patient</th>
+                  <th>Doctor</th>
+                  <th>Date</th>
+                  <th>Slot</th>
+                  <th>Status</th>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="body" let-apt>
+                <tr>
+                  <td>
+                    <span class="font-mono font-bold text-primary">{{ apt.id }}</span>
+                  </td>
+                  <td>{{ apt.patientName }}</td>
+                  <td>{{ apt.doctorName }}</td>
+                  <td>{{ apt.appointmentDate | date: 'mediumDate' }}</td>
+                  <td>{{ apt.timeSlot }}</td>
+                  <td>
+                    <p-tag [value]="apt.status" [severity]="
+                          apt.status === 'SCHEDULED'
+                            ? 'info'
+                            : apt.status === 'CHECKED_IN'
+                              ? 'warning'
+                              : apt.status === 'COMPLETED'
+                                ? 'success'
+                                : apt.status === 'CANCELLED'
+                                  ? 'danger'
+                                  : 'secondary'
+                        ">
+                    </p-tag>
+                  </td>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="emptymessage">
+                <tr>
+                  <td colspan="6" class="text-center p-4">
+                    <i class="pi pi-calendar text-4xl text-400 mb-3 block"></i>
+                    <p class="text-500">No appointments scheduled recently.</p>
+                  </td>
+                </tr>
+              </ng-template>
+            </p-table>
+          </p-card>
+        </div>
+      </div>
+    }
+  }
 </div>
 } @else {
 <div class="p-4">
