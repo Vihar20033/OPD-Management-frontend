@@ -21,6 +21,8 @@ import { VITALS_VALIDATION_RANGES } from '../../../../core/constants/vitals.cons
 
 interface PatientOption extends Patient {
   tokenNumber?: string;
+  appointmentCode?: string;
+  hasAppointment?: boolean;
 }
 
 @Component({
@@ -74,16 +76,19 @@ export class VitalsEntryComponent implements OnInit {
   }
 
   ngOnInit() {
-    // Only show patients who have checked in today (CHECKED_IN or IN_CONSULTATION).
-    // Patients must go through OPD Check-in before vitals can be recorded.
+    // Show patients who have today's activity (CHECKED_IN, IN_CONSULTATION, or COMPLETED).
     combineLatest([this.patientService.patients$, this.opdService.tokens$])
       .pipe(
         map(([patients, tokens]) => {
           const today = new Date().toDateString();
           const activeTokens = tokens.filter(
-            t =>
-              new Date(t.createdAt).toDateString() === today &&
-              (t.status === TokenStatus.CHECKED_IN || t.status === TokenStatus.IN_CONSULTATION),
+            t => {
+              const statusDate = t.status !== TokenStatus.CHECKED_IN ? new Date(t.updatedAt) : new Date(t.createdAt);
+              return statusDate.toDateString() === today &&
+                (t.status === TokenStatus.CHECKED_IN ||
+                  t.status === TokenStatus.IN_CONSULTATION ||
+                  t.status === TokenStatus.COMPLETED);
+            }
           );
           const seen = new Set<string>();
           return activeTokens
@@ -95,7 +100,12 @@ export class VitalsEntryComponent implements OnInit {
             .map(token => {
               const patient = patients.find(p => p.id === token.patientId);
               if (!patient) return null;
-              return { ...patient, tokenNumber: token.tokenNumber } as PatientOption;
+              return {
+                ...patient,
+                tokenNumber: token.tokenNumber,
+                appointmentCode: token.appointmentId || 'N/A',
+                hasAppointment: !!token.appointmentId
+              } as PatientOption;
             })
             .filter((p): p is PatientOption => p !== null);
         }),

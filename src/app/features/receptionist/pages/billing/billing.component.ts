@@ -27,6 +27,8 @@ import { BILLING_CATEGORY_OPTIONS } from '../../../../core/constants/billing.con
 
 interface PatientOption extends Patient {
   tokenNumber?: string;
+  appointmentCode?: string;
+  hasAppointment?: boolean;
 }
 
 @Component({
@@ -89,7 +91,10 @@ export class BillingComponent implements OnInit {
         map(([patients, tokens, users]) => {
           const todayString = new Date().toDateString();
           const completedTokens = tokens.filter(
-            t => new Date(t.createdAt).toDateString() === todayString && t.status === TokenStatus.COMPLETED,
+            t => {
+              const statusDate = t.status === TokenStatus.COMPLETED ? new Date(t.updatedAt) : new Date(t.createdAt);
+              return statusDate.toDateString() === todayString && t.status === TokenStatus.COMPLETED;
+            }
           );
 
           const options: PatientOption[] = [];
@@ -118,7 +123,12 @@ export class BillingComponent implements OnInit {
             }
 
             if (patient) {
-              options.push({ ...patient, tokenNumber: token.tokenNumber });
+              options.push({ 
+                ...patient, 
+                tokenNumber: token.tokenNumber,
+                appointmentCode: token.appointmentId || 'N/A',
+                hasAppointment: !!token.appointmentId
+              });
             }
           }
           return options;
